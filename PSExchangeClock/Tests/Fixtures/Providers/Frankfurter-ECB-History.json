@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-11-09",
+    "base": "EUR",
+    "quote": "EUR",
+    "rate": 1.0
+  },
+  {
+    "date": "2026-11-09",
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.155
+  },
+  {
+    "date": "2026-11-10",
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.157
+  },
+  {
+    "date": "2026-11-11",
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.16
+  }
+]

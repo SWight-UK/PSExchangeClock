@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "DefaultCacheMinutes": 5,
+  "DefaultTimeoutSeconds": 10,
+  "DefaultItemLimit": 5,
+  "Feeds": [
+    {
+      "Name": "BBC Business",
+      "SourceId": "bbc-business",
+      "Category": "Markets",
+      "Url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "Format": "Rss",
+      "Enabled": false,
+      "Tier": 2
+    },
+    {
+      "Name": "CNBC Markets",
+      "SourceId": "cnbc-markets",
+      "Category": "Markets",
+      "Url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "Format": "Rss",
+      "Enabled": false,
+      "Tier": 2
+    },
+    {
+      "Name": "U.S. Energy Information Administration",
+      "SourceId": "eia-today-in-energy",
+      "Category": "Energy",
+      "Url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1
+    },
+    {
+      "Name": "European Central Bank",
+      "SourceId": "ecb-press-news",
+      "Category": "Central Banking",
+      "Url": "https://www.ecb.europa.eu/rss/press.html",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1
+    },
+    {
+      "Name": "Federal Reserve Board",
+      "SourceId": "federal-reserve-press-releases",
+      "Category": "Central Banking",
+      "Url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1
+    },
+    {
+      "Name": "U.S. Securities and Exchange Commission",
+      "SourceId": "sec-press-releases",
+      "Category": "Regulation",
+      "Url": "https://www.sec.gov/news/pressreleases.rss",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "NIST",
+      "SourceId": "nist-news",
+      "Category": "Technology",
+      "Url": "https://www.nist.gov/news-events/news/rss.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "NASA",
+      "SourceId": "nasa-news-releases",
+      "Category": "General",
+      "Url": "https://www.nasa.gov/news-release/feed/",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "U.S. Census Bureau",
+      "SourceId": "census-press-releases",
+      "Category": "Business",
+      "Url": "https://www.census.gov/newsroom/press-releases.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "Bank of England",
+      "SourceId": "boe-news",
+      "Category": "Central Banking",
+      "Url": "https://www.bankofengland.co.uk/rss/news",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "U.S. BEA",
+      "SourceId": "bea-news-releases",
+      "Category": "Economy",
+      "Url": "https://apps.bea.gov/rss/rss.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "NPR Business",
+      "SourceId": "npr-business",
+      "Category": "Business",
+      "Url": "https://feeds.npr.org/1006/rss.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "NPR Technology",
+      "SourceId": "npr-technology",
+      "Category": "Technology",
+      "Url": "https://feeds.npr.org/1019/rss.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "NPR News",
+      "SourceId": "npr-news",
+      "Category": "General",
+      "Url": "https://feeds.npr.org/1001/rss.xml",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "DW News",
+      "SourceId": "dw-news",
+      "Category": "General",
+      "Url": "https://rss.dw.com/xml/rss-en-all",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "DW Business",
+      "SourceId": "dw-business",
+      "Category": "Business",
+      "Url": "https://rss.dw.com/xml/rss-en-bus",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    },
+    {
+      "Name": "PBS NewsHour",
+      "SourceId": "pbs-newshour",
+      "Category": "General",
+      "Url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+      "Format": "Rss",
+      "Enabled": true,
+      "Tier": 1,
+      "UserAgent": "PSExchangeClock/1.0 (https://github.com/SWight-UK/PSExchangeClock)"
+    }
+  ]
+}

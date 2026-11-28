@@ -1,0 +1,6 @@
+title: PSExchangeClock
+description: A WPF desktop dashboard for global exchange hours, free market data, news and an infrastructure map — built entirely in PowerShell.
+theme: jekyll-theme-cayman
+show_downloads: true
+exclude:
+  - "New Feeds/"

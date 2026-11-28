@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "sourceId": "exchange-data-catalog",
+      "name": "PSExchangeClock curated regular trading hours",
+      "capabilityClass": "exchange-schedule",
+      "attribution": "PSExchangeClock project; curated regular weekday session hours (estimates). Excludes holidays, half days, auctions, and extended sessions; check the exchange website before relying on a time.",
+      "quotaPolicy": "Bundled project-authored facts for 20 exchanges; no external service or scraping. Review hours against official exchange websites when a change is reported.",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "project-map-locations",
+      "name": "PSExchangeClock curated map locations",
+      "capabilityClass": "map-exchange-locations",
+      "attribution": "PSExchangeClock project; approximate city-level points, not exchange premises",
+      "quotaPolicy": "Bundled local coordinates for 20 supported exchange cities; no external service. Coverage and precision are limited and may be inaccurate.",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "frankfurter",
+      "name": "Frankfurter",
+      "capabilityClass": "reference-fx",
+      "attribution": "Frankfurter API",
+      "quotaPolicy": "No API key; formal quota and SLA unverified; bounded application requests required",
+      "termsReviewStatus": "unreviewed",
+      "termsReviewedAtUtc": null,
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "ecb-reference-rates",
+      "name": "European Central Bank",
+      "capabilityClass": "reference-fx",
+      "attribution": "ECB statistics",
+      "quotaPolicy": "Direct ECB SDMX endpoint; no fixed request quota or SLA confirmed; use bounded user-triggered queries and local throttling (two coverage calls and one call per selected date range)",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-15T20:51:42.807Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "coingecko",
+      "name": "CoinGecko",
+      "capabilityClass": "crypto-market-data",
+      "attribution": "CoinGecko; keyless API display requires attribution per https://brand.coingecko.com/resources/attribution-guide",
+      "quotaPolicy": "Keyless Public API has an approximate shared limit of 5 calls/minute and is documented for testing, open-source, and educational use; it is not suitable for scheduled polling or production workloads. Keep disabled for the dashboard's scheduled refresh. Docs: https://docs.coingecko.com/docs/keyless-public-api; terms: https://www.coingecko.com/en/api_terms",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:44:41Z",
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "coinmarketcap-basic",
+      "name": "CoinMarketCap Basic API",
+      "capabilityClass": "crypto-market-data",
+      "attribution": "Cryptocurrency market data by CoinMarketCap",
+      "quotaPolicy": "Requires a user-supplied Basic API key. The 2026 Basic plan lists 15,000 credits/month and 50 requests/minute; this dashboard requests 10 current listings no more than once per 15 minutes per running session (up to 96/day when continuously open). No historical data is retained. Plan details: https://coinmarketcap.com/academy/article/best-free-crypto-api-in-2026-free-tier-comparison; API: https://coinmarketcap.com/api/documentation/guides/quick-start/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": false
+      },
+      "credentialReference": "coinmarketcap-api-key"
+    },
+    {
+      "sourceId": "fred",
+      "name": "FRED (Federal Reserve Bank of St. Louis)",
+      "capabilityClass": "market-quotes",
+      "attribution": "Source: FRED, Federal Reserve Bank of St. Louis",
+      "quotaPolicy": "Requires a user-supplied free FRED API key (120 requests/minute). The dashboard reads the latest observations for 8 index/rate and 10 commodity series at most once per hour while the panel is open, and loads daily history for 9 series only when the user selects one and presses Refresh (cached locally). FRED terms permit personal, non-commercial apps using a subset of data through the API with FRED cited; index series (S&P 500, Dow Jones, NASDAQ, Nikkei) carry third-party copyright and are shown for personal use only. Commodity series are EIA (public domain) and IMF data. Terms: https://fred.stlouisfed.org/legal/; key: https://fred.stlouisfed.org/docs/api/api_key.html",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": "fred-api-key"
+    },    {
+      "sourceId": "twelve-data",
+      "name": "Twelve Data",
+      "capabilityClass": "market-quotes",
+      "attribution": "Twelve Data",
+      "quotaPolicy": "The free Basic plan is for internal non-display use (8 credits/minute; 800/day), so it is not approved for dashboard display. Paid Grow permits internal display; external display/redistribution requires express rights. Pricing: https://twelvedata.com/pricing; terms: https://twelvedata.com/terms",
+      "termsReviewStatus": "restricted",
+      "termsReviewedAtUtc": "2026-11-22T04:44:41Z",
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": "twelve-data-api-key"
+    },
+    {
+      "sourceId": "alpha-vantage",
+      "name": "Alpha Vantage",
+      "capabilityClass": "equity-quotes",
+      "attribution": "Stock data provided by Alpha Vantage",
+      "quotaPolicy": "Requires a user-supplied free API key (25 requests/day on the free tier). Used for quotes on the user's own watchlist on demand, plus 8 regional ETF proxies and 3 extra FX pairs fetched at most once per UTC day each (stops on the first quota notice), in a personal non-commercial desktop app; no redistribution. The maintainer accepted the Alpha Vantage terms of service for personal use on 2026-11-22: https://www.alphavantage.co/terms_of_service/; key: https://www.alphavantage.co/support/#api-key",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": "alpha-vantage-api-key"
+    },
+    {
+      "sourceId": "bbc-business",
+      "name": "BBC Business",
+      "capabilityClass": "market-news",
+      "attribution": "BBC Business",
+      "quotaPolicy": "Restricted: BBC terms only permit unmodified embedding on websites/social media, prohibit extracting feed metadata, and require permission for business use. Terms: https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/",
+      "termsReviewStatus": "restricted",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "cnbc-markets",
+      "name": "CNBC Markets",
+      "capabilityClass": "market-news",
+      "attribution": "CNBC Markets",
+      "quotaPolicy": "Restricted: CNBC/Versant terms grant a personal, non-commercial licence only and no RSS reuse grant. Terms: https://www.cnbc.com/terms/ and https://versantmedia.com/terms/",
+      "termsReviewStatus": "restricted",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "eia-today-in-energy",
+      "name": "U.S. Energy Information Administration",
+      "capabilityClass": "energy-news",
+      "attribution": "U.S. Energy Information Administration (EIA)",
+      "quotaPolicy": "Public RSS feed; EIA content is public domain unless otherwise marked; retain headline and publisher link, with attribution. Terms: https://www.eia.gov/about/copyrights_reuse.php",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "ecb-press-news",
+      "name": "European Central Bank press releases and speeches",
+      "capabilityClass": "market-news",
+      "attribution": "European Central Bank (ECB)",
+      "quotaPolicy": "Public RSS feed; display only headlines and publisher links with attribution, do not mirror article text. Refresh is bounded by the dashboard news interval. Reuse terms: https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "federal-reserve-press-releases",
+      "name": "Federal Reserve Board press releases",
+      "capabilityClass": "market-news",
+      "attribution": "Board of Governors of the Federal Reserve System",
+      "quotaPolicy": "Public RSS feed; public-domain government information unless otherwise noted; retain headline and publisher link, with attribution. Terms: https://www.federalreserve.gov/disclaimer.htm",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "sec-press-releases",
+      "name": "U.S. Securities and Exchange Commission press releases",
+      "capabilityClass": "market-news",
+      "attribution": "U.S. Securities and Exchange Commission (SEC)",
+      "quotaPolicy": "Public RSS feed; show headlines and publisher links only, do not mirror article text. Requests are limited to the feed refresh interval and use a descriptive application User-Agent. SEC government-created content is generally reusable; fair-access limit is 10 requests/second. Reuse: https://www.sec.gov/about/webmaster-frequently-asked-questions; access: https://www.sec.gov/about/developer-resources",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "nist-news",
+      "name": "NIST news",
+      "capabilityClass": "market-news",
+      "attribution": "National Institute of Standards and Technology (NIST)",
+      "quotaPolicy": "Public U.S. government RSS feed; show headlines and publisher links only; refresh at the news interval with a descriptive User-Agent. Terms: https://www.nist.gov/copyrights-disclaimers",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "nasa-news-releases",
+      "name": "NASA news releases",
+      "capabilityClass": "market-news",
+      "attribution": "NASA",
+      "quotaPolicy": "Public NASA RSS feed; show titles and links only, no NASA logo or endorsement implied; refresh at the news interval. Terms: https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "census-press-releases",
+      "name": "U.S. Census Bureau press releases",
+      "capabilityClass": "market-news",
+      "attribution": "U.S. Census Bureau",
+      "quotaPolicy": "Public U.S. government RSS feed (federal work); no explicit licence page found, so show headlines and links only. Refresh at the news interval. Feed: https://www.census.gov/newsroom/press-releases.xml",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "boe-news",
+      "name": "Bank of England news",
+      "capabilityClass": "market-news",
+      "attribution": "Bank of England",
+      "quotaPolicy": "Bank of England news RSS. Site terms allow download and display for personal, non-commercial use; show headlines and links only. Terms: https://www.bankofengland.co.uk/legal",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T19:30:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "bea-news-releases",
+      "name": "U.S. Bureau of Economic Analysis releases",
+      "capabilityClass": "market-news",
+      "attribution": "U.S. Bureau of Economic Analysis (BEA)",
+      "quotaPolicy": "Public U.S. government RSS feed (federal work, public domain); show headlines and links only. Feed: https://apps.bea.gov/rss/rss.xml",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T19:30:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "npr-business",
+      "name": "NPR Business headlines",
+      "capabilityClass": "market-news",
+      "attribution": "NPR",
+      "quotaPolicy": "NPR Content Feed. Terms allow display, excerpts and links in a personal application with NPR attribution adjacent to the headlines; non-commercial only; do not redistribute the feed. Terms: https://www.npr.org/about-npr/179876898/terms-of-use",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T19:30:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "npr-technology",
+      "name": "NPR Technology headlines",
+      "capabilityClass": "market-news",
+      "attribution": "NPR",
+      "quotaPolicy": "NPR Content Feed. Terms allow display, excerpts and links in a personal application with NPR attribution adjacent to the headlines; non-commercial only; do not redistribute the feed. Terms: https://www.npr.org/about-npr/179876898/terms-of-use",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T19:30:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "npr-news",
+      "name": "NPR News headlines",
+      "capabilityClass": "market-news",
+      "attribution": "NPR",
+      "quotaPolicy": "NPR Content Feed. Terms allow display, excerpts and links in a personal application with NPR attribution adjacent to the headlines; non-commercial only; do not redistribute the feed. Terms: https://www.npr.org/about-npr/179876898/terms-of-use",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T19:30:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "dw-news",
+      "name": "DW News headlines",
+      "capabilityClass": "market-news",
+      "attribution": "Deutsche Welle (DW)",
+      "quotaPolicy": "DW RSS feed. DW permits unaltered use with DW credited as the source, plus linking and private use; headlines link to dw.com with DW attribution adjacent; non-commercial only; do not redistribute the feed. Terms: https://corporate.dw.com/en/free-use-of-dw-content/a-77069962",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T21:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "dw-business",
+      "name": "DW Business headlines",
+      "capabilityClass": "market-news",
+      "attribution": "Deutsche Welle (DW)",
+      "quotaPolicy": "DW RSS feed. DW permits unaltered use with DW credited as the source, plus linking and private use; headlines link to dw.com with DW attribution adjacent; non-commercial only; do not redistribute the feed. Terms: https://corporate.dw.com/en/free-use-of-dw-content/a-77069962",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T21:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "pbs-newshour",
+      "name": "PBS NewsHour headlines",
+      "capabilityClass": "market-news",
+      "attribution": "PBS NewsHour",
+      "quotaPolicy": "PBS NewsHour RSS feed. PBS terms permit personal, non-commercial use; headlines link to pbs.org with PBS NewsHour attribution adjacent; do not redistribute the feed. Terms: https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T21:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "gdacs",
+      "name": "Global Disaster Alert and Coordination System",
+      "capabilityClass": "global-events",
+      "attribution": "GDACS - Global Disaster Alert and Coordination System (UN OCHA / European Commission JRC), CC BY 4.0; automated estimates",
+      "quotaPolicy": "Public RSS feed licensed CC BY 4.0; poll no more than every 15 minutes with a descriptive User-Agent; do not bundle data. Terms: https://www.gdacs.org/Documents/GDACS_Terms_of_use.pdf",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "nasa-eonet",
+      "name": "NASA Earth Observatory Natural Event Tracker",
+      "capabilityClass": "global-events",
+      "attribution": "NASA EONET (eonet.gsfc.nasa.gov); approximate, for general information only",
+      "quotaPolicy": "Public NASA API; poll no more than every 15 minutes; no NASA logo or endorsement implied; do not bundle data. Terms: https://eonet.gsfc.nasa.gov/what-is-eonet#disclaimer and https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "usgs-earthquakes",
+      "name": "U.S. Geological Survey Earthquake Hazards Program",
+      "capabilityClass": "earthquake-events",
+      "attribution": "U.S. Geological Survey (USGS)",
+      "quotaPolicy": "Public USGS GeoJSON feed; no fixed quota confirmed; use bounded user-triggered refreshes and local throttling. Terms: https://www.usgs.gov/data-management/data-licensing",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "smithsonian-volcanoes",
+      "name": "Smithsonian Global Volcanism Program",
+      "capabilityClass": "volcano-events",
+      "attribution": "Global Volcanism Program, Smithsonian Institution (volcano.si.edu), Smithsonian/USGS Weekly Volcanic Activity Report",
+      "quotaPolicy": "Non-commercial use only; poll at most daily; do not bundle data. Ongoing eruptions are read from the GVP GeoServer WFS (webservices.volcano.si.edu, layer E3WebApp_Eruptions1960, ContinuingEruption=true) because the weekly CAP/RSS feeds reject scripted requests (HTTP 403). Terms: https://volcano.si.edu/gvp_termsofuse.cfm",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "nasa-earth-at-night",
+      "name": "NASA Earth at Night",
+      "capabilityClass": "map-imagery",
+      "attribution": "NASA Earth Observatory image by Robert Simmon; Suomi NPP/VIIRS data courtesy of Chris Elvidge (NOAA National Geophysical Data Center, 2012)",
+      "quotaPolicy": "Static 2012 background image; attribution and no implied endorsement; user-local caching only. Image: https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "nasa-blue-marble",
+      "name": "NASA Blue Marble",
+      "capabilityClass": "map-imagery",
+      "attribution": "NASA/GSFC Scientific Visualization Studio; Blue Marble Next Generation data courtesy of Reto Stockli (NASA/GSFC) and NASA Earth Observatory",
+      "quotaPolicy": "Static NASA image cached locally; factual, non-promotional display with attribution and no implied NASA endorsement. Source: https://svs.gsfc.nasa.gov/73909/; NASA media guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "natural-earth-data",
+      "name": "Natural Earth",
+      "capabilityClass": "map-boundaries",
+      "attribution": "Made with Natural Earth (public domain)",
+      "quotaPolicy": "Bundled Natural Earth 5.1.2, 110m data; static public-domain dataset. Terms: https://www.naturalearthdata.com/about/terms-of-use/",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "im3-data-center-atlas",
+      "name": "IM3 Open Source Data Center Atlas (PNNL)",
+      "capabilityClass": "map-datacenter-locations",
+      "attribution": "IM3 Open Source Data Center Atlas (PNNL); derived from OpenStreetMap contributors (ODbL 1.0)",
+      "quotaPolicy": "Bundled U.S.-only snapshot of point and campus centroid records; crowdsourced and incomplete, with building records omitted to keep the overlay readable. The derived database is shared under ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/. Dataset: https://www.osti.gov/biblio/3017294",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T00:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "wri-global-power-plants",
+      "name": "World Resources Institute Global Power Plant Database",
+      "capabilityClass": "map-power-infrastructure",
+      "attribution": "World Resources Institute, Global Power Plant Database v1.3.0 (CC BY 4.0)",
+      "quotaPolicy": "Bundled static subset of plants rated at least 500 MW; v1.3.0 is not currently maintained by WRI and has no planned updates; coverage is not comprehensive. License: https://creativecommons.org/licenses/by/4.0/; source: https://github.com/wri/global-power-plant-database",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T04:03:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "submarine-cable-routes",
+      "name": "Bundled submarine cable routes",
+      "capabilityClass": "map-communications-infrastructure",
+      "attribution": "Submarine Cable Map, TeleGeography (submarinecablemap.com), CC BY-NC-SA 3.0; simplified GeoJSON via github.com/tbotnz/submarine-cables-geojson",
+      "quotaPolicy": "Static bundled snapshot (2026-04-02, simplified routes). Non-commercial use only; the bundled derivative stays under CC BY-NC-SA 3.0 (ShareAlike). Refresh manually from https://www.submarinecablemap.com/api/v3/cable/cable-geo.json if needed.",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T18:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": false,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "timezone-boundaries",
+      "name": "Bundled timezone boundary data",
+      "capabilityClass": "map-time-zone-boundaries",
+      "attribution": "Time zone boundaries (c) OpenStreetMap contributors (ODbL), compiled by timezone-boundary-builder",
+      "quotaPolicy": "Static bundled data from timezone-boundary-builder 2026a, generated by tools/Convert-OverlayData.ps1; ODbL 1.0 share-alike applies to derived data. Licence: https://github.com/evansiroky/timezone-boundary-builder/blob/master/DATA_LICENSE",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T16:40:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "exchange-holidays",
+      "name": "Bundled exchange holiday calendars",
+      "capabilityClass": "exchange-holiday-schedules",
+      "attribution": "No verified holiday-calendar source is currently bundled",
+      "quotaPolicy": "Static data; coverage and update expectations are unverified",
+      "termsReviewStatus": "unreviewed",
+      "termsReviewedAtUtc": null,
+      "approvedUses": {
+        "Display": false,
+        "Cache": false,
+        "Retention": false,
+        "CommercialUse": false,
+        "Redistribution": false
+      },
+      "credentialReference": null
+    },
+    {
+      "sourceId": "conflict-zones-snapshot",
+      "name": "Bundled conflict-zone snapshot",
+      "capabilityClass": "map-overlay",
+      "attribution": "UCDP Georeferenced Event Dataset (GED) v25.1, Uppsala Conflict Data Program (ucdp.uu.se), CC BY 4.0; Sundberg & Melander (2013), Journal of Peace Research 50(4); aggregated to 1-degree cells",
+      "quotaPolicy": "Static bundled snapshot (2026-04-02) aggregated from UCDP GED; refresh manually from https://ucdp.uu.se/downloads/ when a new GED version is released",
+      "termsReviewStatus": "reviewed",
+      "termsReviewedAtUtc": "2026-11-22T18:00:00Z",
+      "approvedUses": {
+        "Display": true,
+        "Cache": true,
+        "Retention": true,
+        "CommercialUse": true,
+        "Redistribution": true
+      },
+      "credentialReference": null
+    }
+  ]
+}

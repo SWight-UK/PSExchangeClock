@@ -1,0 +1,28 @@
+{
+    "_comment": "Holiday dates per exchange in ISO 8601 format (YYYY-MM-DD). Dates are trusted only when metadata marks coverage verified and source rights permit display and redistribution.",
+    "_metadata": {
+        "sourceId": "exchange-holidays",
+        "coverageStatus": "unverified",
+        "coverage": "No verified exchange holiday calendars are currently bundled."
+    },
+    "XNYS": [],
+    "XNAS": [],
+    "XLON": [],
+    "XPAR": [],
+    "XTKS": [],
+    "XSHG": [],
+    "XHKG": [],
+    "XTSE": [],
+    "XETR": [],
+    "XASX": [],
+    "XBOM": [],
+    "XNSE": [],
+    "XKRX": [],
+    "XSWX": [],
+    "XJSE": [],
+    "BVMF": [],
+    "XMEX": [],
+    "XSES": [],
+    "XTAI": [],
+    "XMOS": []
+}

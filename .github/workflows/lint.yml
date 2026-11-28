@@ -1,0 +1,73 @@
+name: Lint
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    lint:
+        name: PSScriptAnalyzer
+        runs-on: windows-latest
+        defaults:
+            run:
+                shell: pwsh
+                working-directory: ./PSExchangeClock
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+
+            - name: Install PSScriptAnalyzer
+              run: |
+                  Set-PSRepository PSGallery -InstallationPolicy Trusted
+                  Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+
+            - name: Run PSScriptAnalyzer
+              run: |
+                  $results = foreach ($path in 'Private', 'Public', 'PSExchangeClock.psm1', 'PSExchangeClock.psd1') {
+                      Invoke-ScriptAnalyzer -Path $path -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+                  }
+                  if ($results) {
+                      $results | Format-Table -AutoSize
+                      throw "PSScriptAnalyzer found $(@($results).Count) issue(s)."
+                  }
+                  Write-Host "PSScriptAnalyzer: No issues found." -ForegroundColor Green
+
+            - name: Validate module manifest
+              run: |
+                  $manifest = Test-ModuleManifest -Path ./PSExchangeClock.psd1
+                  Write-Host "Module: $($manifest.Name) v$($manifest.Version)" -ForegroundColor Green
+
+    test:
+        name: Pester
+        runs-on: windows-latest
+        defaults:
+            run:
+                shell: pwsh -NoLogo -NoProfile -STA -Command ". '{0}'"
+                working-directory: ./PSExchangeClock
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+
+            - name: Install pinned test tools
+              run: |
+                  Set-PSRepository PSGallery -InstallationPolicy Trusted
+                  Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+                  Install-Module Pester -RequiredVersion 6.2.0 -Force -Scope CurrentUser -SkipPublisherCheck
+                  Install-Module Microsoft.PowerShell.SecretManagement -RequiredVersion 1.1.2 -Force -Scope CurrentUser
+
+            - name: Run Pester tests
+              run: |
+                  Import-Module Pester -RequiredVersion 6.2.0
+                  $result = Invoke-Pester -Path Tests/Unit, Tests/Integration, Tests/UI -PassThru -Output Normal
+                  if ($result.FailedCount -gt 0 -or $result.Result -ne 'Passed') {
+                      throw "Pester: $($result.FailedCount) failed, $($result.PassedCount) passed."
+                  }

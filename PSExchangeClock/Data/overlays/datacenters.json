@@ -1,0 +1,2396 @@
+{
+  "_metadata": {
+    "sourceId": "im3-data-center-atlas",
+    "dataset": "IM3 Open Source Data Center Atlas",
+    "publisher": "Pacific Northwest National Laboratory (PNNL)",
+    "datasetUrl": "https://www.osti.gov/biblio/3017294",
+    "sourceDataUrl": "https://github.com/IMMM-SFA/datacenter-atlas/blob/main/data_center_database/im3_us_data_center_locations.gpkg",
+    "sourceDataBlobSha": "9e4093a26721da8e7cf7873acd5f7daf815a681c",
+    "snapshotDate": "2026-11-22",
+    "coverage": "United States only; crowdsourced and incomplete.",
+    "includedRecordTypes": [
+      "point",
+      "campus"
+    ],
+    "omittedRecordTypes": [
+      "building"
+    ],
+    "deduplication": "Kept the first row for each source ID within each included record type.",
+    "license": "Open Database License (ODbL) v1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "IM3 Open Source Data Center Atlas (PNNL); derived from OpenStreetMap contributors (ODbL 1.0).",
+    "recordCount": 237
+  },
+  "dataCenters": [
+    {
+      "Id": "point/00751881301",
+      "Name": "CoreSite DC1",
+      "Type": "point",
+      "Latitude": 38.902888,
+      "Longitude": -77.029149,
+      "State": "DC",
+      "County": "District of Columbia",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "point/01825907839",
+      "Name": "Southwest Cyberport",
+      "Type": "point",
+      "Latitude": 35.103293,
+      "Longitude": -106.589349,
+      "State": "NM",
+      "County": "Bernalillo County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/02590601520",
+      "Name": "FCR",
+      "Type": "point",
+      "Latitude": 42.437882,
+      "Longitude": -123.32863,
+      "State": "OR",
+      "County": "Josephine County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/02607827436",
+      "Name": "SDSU Computer Room",
+      "Type": "point",
+      "Latitude": 32.775025,
+      "Longitude": -117.070888,
+      "State": "CA",
+      "County": "San Diego County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/03406467087",
+      "Name": "NocRoom Miami IT Services",
+      "Type": "point",
+      "Latitude": 25.791545,
+      "Longitude": -80.317748,
+      "State": "FL",
+      "County": "Miami-Dade County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/03406476814",
+      "Name": "NocRoom Miami IT Services",
+      "Type": "point",
+      "Latitude": 25.646562,
+      "Longitude": -80.423435,
+      "State": "FL",
+      "County": "Miami-Dade County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/03468203102",
+      "Name": "Center for Computation & Technology (CCT)",
+      "Type": "point",
+      "Latitude": 30.407446,
+      "Longitude": -91.172545,
+      "State": "LA",
+      "County": "East Baton Rouge Parish",
+      "Operator": ""
+    },
+    {
+      "Id": "point/03732415309",
+      "Name": "The Pittock Internet Exchange",
+      "Type": "point",
+      "Latitude": 45.521425,
+      "Longitude": -122.680562,
+      "State": "OR",
+      "County": "Multnomah County",
+      "Operator": "Alco Properties"
+    },
+    {
+      "Id": "point/04879481820",
+      "Name": "Google Fiber",
+      "Type": "point",
+      "Latitude": 33.771568,
+      "Longitude": -84.366859,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "point/05146323411",
+      "Name": "Open Computing Facility",
+      "Type": "point",
+      "Latitude": 37.869852,
+      "Longitude": -122.259823,
+      "State": "CA",
+      "County": "Alameda County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/05225685660",
+      "Name": "Lumos Networks",
+      "Type": "point",
+      "Latitude": 37.415688,
+      "Longitude": -79.142706,
+      "State": "VA",
+      "County": "Lynchburg city",
+      "Operator": ""
+    },
+    {
+      "Id": "point/06401035673",
+      "Name": "Rack59 Data Center",
+      "Type": "point",
+      "Latitude": 35.467205,
+      "Longitude": -97.649745,
+      "State": "OK",
+      "County": "Oklahoma County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/06625492701",
+      "Name": "Oso Grande",
+      "Type": "point",
+      "Latitude": 35.092502,
+      "Longitude": -106.653671,
+      "State": "NM",
+      "County": "Bernalillo County",
+      "Operator": "Oso Grande"
+    },
+    {
+      "Id": "point/06685432442",
+      "Name": "Switch Tahoe Reno - The Citadel Campus",
+      "Type": "point",
+      "Latitude": 39.514096,
+      "Longitude": -119.479592,
+      "State": "NV",
+      "County": "Storey County",
+      "Operator": "Switch"
+    },
+    {
+      "Id": "point/06793837329",
+      "Name": "Morgan Wireless",
+      "Type": "point",
+      "Latitude": 39.630985,
+      "Longitude": -78.22532,
+      "State": "WV",
+      "County": "Morgan County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/06856057098",
+      "Name": "VIRTBIZ",
+      "Type": "point",
+      "Latitude": 32.782546,
+      "Longitude": -96.782815,
+      "State": "TX",
+      "County": "Dallas County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07171975407",
+      "Name": "FirstLight Data Center",
+      "Type": "point",
+      "Latitude": 43.657839,
+      "Longitude": -70.261379,
+      "State": "ME",
+      "County": "Cumberland County",
+      "Operator": "FirstLight"
+    },
+    {
+      "Id": "point/07264976228",
+      "Name": "Learning GIS!",
+      "Type": "point",
+      "Latitude": 40.42179,
+      "Longitude": -86.914155,
+      "State": "IN",
+      "County": "Tippecanoe County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07264976991",
+      "Name": "Agricultural and Biological Engineering",
+      "Type": "point",
+      "Latitude": 40.421854,
+      "Longitude": -86.916545,
+      "State": "IN",
+      "County": "Tippecanoe County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07324132050",
+      "Name": "Windstream Communications",
+      "Type": "point",
+      "Latitude": 35.881397,
+      "Longitude": -78.851552,
+      "State": "NC",
+      "County": "Durham County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07324132051",
+      "Name": "Level 3 Communications",
+      "Type": "point",
+      "Latitude": 35.881364,
+      "Longitude": -78.851573,
+      "State": "NC",
+      "County": "Durham County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07557854384",
+      "Name": "OptimumHQ",
+      "Type": "point",
+      "Latitude": 33.380415,
+      "Longitude": -111.752668,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07557868585",
+      "Name": "The Chatfield Group",
+      "Type": "point",
+      "Latitude": 33.380601,
+      "Longitude": -111.752889,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07578821329",
+      "Name": "All About Serving Process Server",
+      "Type": "point",
+      "Latitude": 33.319916,
+      "Longitude": -111.809686,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07737996606",
+      "Name": "Emailage",
+      "Type": "point",
+      "Latitude": 33.302965,
+      "Longitude": -111.840539,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07821940847",
+      "Name": "Alliance Technology",
+      "Type": "point",
+      "Latitude": 33.379986,
+      "Longitude": -111.728405,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/07985753364",
+      "Name": "8100 Boone Boulevard",
+      "Type": "point",
+      "Latitude": 38.913724,
+      "Longitude": -77.225882,
+      "State": "VA",
+      "County": "Fairfax County",
+      "Operator": "Digital Realty"
+    },
+    {
+      "Id": "point/08017899486",
+      "Name": "HiPerGator",
+      "Type": "point",
+      "Latitude": 29.672819,
+      "Longitude": -82.299762,
+      "State": "FL",
+      "County": "Alachua County",
+      "Operator": "University of Florida"
+    },
+    {
+      "Id": "point/08109664813",
+      "Name": "Atlanta ATL13",
+      "Type": "point",
+      "Latitude": 33.755519,
+      "Longitude": -84.391481,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": "Digital Realty"
+    },
+    {
+      "Id": "point/08165754026",
+      "Name": "Data Holdings Data Center",
+      "Type": "point",
+      "Latitude": 43.043941,
+      "Longitude": -87.953979,
+      "State": "WI",
+      "County": "Milwaukee County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/08238715059",
+      "Name": "STACK Infrastructure",
+      "Type": "point",
+      "Latitude": 37.402745,
+      "Longitude": -121.891051,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": "Stack Infrastructure, Incorporated"
+    },
+    {
+      "Id": "point/08238715061",
+      "Name": "STACK Infrastructure",
+      "Type": "point",
+      "Latitude": 37.402634,
+      "Longitude": -121.891057,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": "Stack Infrastructure, Incorporated"
+    },
+    {
+      "Id": "point/08477460442",
+      "Name": "Digital West Data Center",
+      "Type": "point",
+      "Latitude": 35.255316,
+      "Longitude": -120.641513,
+      "State": "CA",
+      "County": "San Luis Obispo County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/08641856300",
+      "Name": "Chick-fil-A Hiring Center",
+      "Type": "point",
+      "Latitude": 42.627942,
+      "Longitude": -82.988394,
+      "State": "MI",
+      "County": "Macomb County",
+      "Operator": "Dennis Sampier"
+    },
+    {
+      "Id": "point/08767284091",
+      "Name": "Ergonomic Group",
+      "Type": "point",
+      "Latitude": 41.707078,
+      "Longitude": -72.589864,
+      "State": "CT",
+      "County": "Capitol Planning Region",
+      "Operator": ""
+    },
+    {
+      "Id": "point/08897151054",
+      "Name": "San Jose Colocation Center",
+      "Type": "point",
+      "Latitude": 37.334118,
+      "Longitude": -121.891646,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "point/09092482804",
+      "Name": "Amazon Web Services IAD69",
+      "Type": "point",
+      "Latitude": 39.025485,
+      "Longitude": -77.4147,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Amazon Web Services"
+    },
+    {
+      "Id": "point/09190480200",
+      "Name": "Stream Data Centers Houston",
+      "Type": "point",
+      "Latitude": 30.178137,
+      "Longitude": -95.486046,
+      "State": "TX",
+      "County": "Montgomery County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/09669340912",
+      "Name": "Crown Castle Baltimore",
+      "Type": "point",
+      "Latitude": 39.287702,
+      "Longitude": -76.606489,
+      "State": "MD",
+      "County": "Baltimore city",
+      "Operator": "Crown Castle Fiber"
+    },
+    {
+      "Id": "point/09669405859",
+      "Name": "AiNET One Market Center",
+      "Type": "point",
+      "Latitude": 39.291758,
+      "Longitude": -76.620374,
+      "State": "MD",
+      "County": "Baltimore city",
+      "Operator": "AiNET"
+    },
+    {
+      "Id": "point/09669639033",
+      "Name": "Lumen McLean",
+      "Type": "point",
+      "Latitude": 38.920854,
+      "Longitude": -77.211571,
+      "State": "VA",
+      "County": "Fairfax County",
+      "Operator": "Lumen Technologies"
+    },
+    {
+      "Id": "point/09721703993",
+      "Name": "TierPoint Milwaukee",
+      "Type": "point",
+      "Latitude": 43.009378,
+      "Longitude": -87.961062,
+      "State": "WI",
+      "County": "Milwaukee County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/09736262934",
+      "Name": "Frontier Science",
+      "Type": "point",
+      "Latitude": 42.990201,
+      "Longitude": -78.812384,
+      "State": "NY",
+      "County": "Erie County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/09808044830",
+      "Name": "505 Marquette",
+      "Type": "point",
+      "Latitude": 35.088629,
+      "Longitude": -106.652646,
+      "State": "NM",
+      "County": "Bernalillo County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/09808044840",
+      "Name": "123 Central",
+      "Type": "point",
+      "Latitude": 35.084449,
+      "Longitude": -106.648985,
+      "State": "NM",
+      "County": "Bernalillo County",
+      "Operator": "bigbyte.cc"
+    },
+    {
+      "Id": "point/09861806598",
+      "Name": "Unnamed data center",
+      "Type": "point",
+      "Latitude": 39.101182,
+      "Longitude": -94.578821,
+      "State": "MO",
+      "County": "Jackson County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/09922928085",
+      "Name": "Netrality Data Centers",
+      "Type": "point",
+      "Latitude": 39.100907,
+      "Longitude": -94.581145,
+      "State": "MO",
+      "County": "Jackson County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10014176940",
+      "Name": "Microsoft",
+      "Type": "point",
+      "Latitude": 18.417436,
+      "Longitude": -66.10899,
+      "State": "PR",
+      "County": "Guaynabo Municipio",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "point/10537283366",
+      "Name": "Netrality",
+      "Type": "point",
+      "Latitude": 41.872881,
+      "Longitude": -87.63344,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": "Netrality"
+    },
+    {
+      "Id": "point/10567817971",
+      "Name": "Brandaleone Lab for Data and Visualization",
+      "Type": "point",
+      "Latitude": 36.003099,
+      "Longitude": -78.938532,
+      "State": "NC",
+      "County": "Durham County",
+      "Operator": "Duke Libraries"
+    },
+    {
+      "Id": "point/10648552506",
+      "Name": "Frontier (supercomputer)",
+      "Type": "point",
+      "Latitude": 35.929513,
+      "Longitude": -84.310567,
+      "State": "TN",
+      "County": "Roane County",
+      "Operator": "Oak Ridge National Laboratory"
+    },
+    {
+      "Id": "point/10780794741",
+      "Name": "Ntirety",
+      "Type": "point",
+      "Latitude": 37.779653,
+      "Longitude": -122.394001,
+      "State": "CA",
+      "County": "San Francisco County",
+      "Operator": "Ntirety"
+    },
+    {
+      "Id": "point/10796113031",
+      "Name": "VaultLogix",
+      "Type": "point",
+      "Latitude": 33.627367,
+      "Longitude": -111.901703,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10796113033",
+      "Name": "Profit Finder Pro Software",
+      "Type": "point",
+      "Latitude": 33.627248,
+      "Longitude": -111.902048,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10798644674",
+      "Name": "DataPro USA Web Development",
+      "Type": "point",
+      "Latitude": 33.611662,
+      "Longitude": -111.913983,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10880725408",
+      "Name": "e360",
+      "Type": "point",
+      "Latitude": 37.971081,
+      "Longitude": -122.043738,
+      "State": "CA",
+      "County": "Contra Costa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10910879064",
+      "Name": "Digital Realty ORD10",
+      "Type": "point",
+      "Latitude": 41.853351,
+      "Longitude": -87.618307,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": "Digital Realty"
+    },
+    {
+      "Id": "point/10910879065",
+      "Name": "Centersquare Chicago Data Center - ORD1",
+      "Type": "point",
+      "Latitude": 41.853383,
+      "Longitude": -87.618607,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": "Centersquare"
+    },
+    {
+      "Id": "point/10938672218",
+      "Name": "K-Motion Interactive",
+      "Type": "point",
+      "Latitude": 33.634484,
+      "Longitude": -111.884346,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/10945121336",
+      "Name": "West Monroe",
+      "Type": "point",
+      "Latitude": 41.880527,
+      "Longitude": -87.635938,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11018926315",
+      "Name": "Iron Mountain Data Centers AZS-1",
+      "Type": "point",
+      "Latitude": 33.644666,
+      "Longitude": -111.896098,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11098469355",
+      "Name": "CoreSite Chicago Data Center (CH1)",
+      "Type": "point",
+      "Latitude": 41.875941,
+      "Longitude": -87.631466,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "point/11113161710",
+      "Name": "Accelera Data Systems",
+      "Type": "point",
+      "Latitude": 33.664745,
+      "Longitude": -112.111714,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11167641842",
+      "Name": "Expedient Owings Mills",
+      "Type": "point",
+      "Latitude": 39.427318,
+      "Longitude": -76.81155,
+      "State": "MD",
+      "County": "Baltimore County",
+      "Operator": "Expedient"
+    },
+    {
+      "Id": "point/11168593074",
+      "Name": "Lumen Baltimore",
+      "Type": "point",
+      "Latitude": 39.291759,
+      "Longitude": -76.620402,
+      "State": "MD",
+      "County": "Baltimore city",
+      "Operator": "Lumen Technologies"
+    },
+    {
+      "Id": "point/11168593094",
+      "Name": "Expedient Tidepoint",
+      "Type": "point",
+      "Latitude": 39.274655,
+      "Longitude": -76.591671,
+      "State": "MD",
+      "County": "Baltimore city",
+      "Operator": "Expedient"
+    },
+    {
+      "Id": "point/11400893880",
+      "Name": "Flexential - Denver - Centennial Data Center",
+      "Type": "point",
+      "Latitude": 39.593873,
+      "Longitude": -104.84316,
+      "State": "CO",
+      "County": "Arapahoe County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/11526819452",
+      "Name": "EarthClick.net LLC",
+      "Type": "point",
+      "Latitude": 43.797155,
+      "Longitude": -123.055946,
+      "State": "OR",
+      "County": "Lane County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11666916913",
+      "Name": "EdgeConneX Data Center",
+      "Type": "point",
+      "Latitude": 33.395586,
+      "Longitude": -111.970076,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "EdgeConneX"
+    },
+    {
+      "Id": "point/11815482844",
+      "Name": "Unnamed data center",
+      "Type": "point",
+      "Latitude": 41.807282,
+      "Longitude": -83.627629,
+      "State": "MI",
+      "County": "Monroe County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11924506303",
+      "Name": "IT",
+      "Type": "point",
+      "Latitude": 33.91029,
+      "Longitude": -117.503021,
+      "State": "CA",
+      "County": "Riverside County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11938614120",
+      "Name": "Alembic Computer Services, Inc.",
+      "Type": "point",
+      "Latitude": 33.405131,
+      "Longitude": -111.977335,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/11938631189",
+      "Name": "J-Curve Technologies",
+      "Type": "point",
+      "Latitude": 33.413186,
+      "Longitude": -111.971154,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/12112201416",
+      "Name": "Flexential Cincinnati",
+      "Type": "point",
+      "Latitude": 39.315931,
+      "Longitude": -84.449464,
+      "State": "OH",
+      "County": "Butler County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112236372",
+      "Name": "Flexential Denver - Downtown",
+      "Type": "point",
+      "Latitude": 39.74597,
+      "Longitude": -104.994159,
+      "State": "CO",
+      "County": "Denver County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112238944",
+      "Name": "Flexential Dallas - Downtown Dallas",
+      "Type": "point",
+      "Latitude": 32.80041,
+      "Longitude": -96.819371,
+      "State": "TX",
+      "County": "Dallas County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112266917",
+      "Name": "Flexential Jacksonville",
+      "Type": "point",
+      "Latitude": 30.245748,
+      "Longitude": -81.581723,
+      "State": "FL",
+      "County": "Duval County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112270180",
+      "Name": "Flexential - Denver - Aurora",
+      "Type": "point",
+      "Latitude": 39.661049,
+      "Longitude": -104.848832,
+      "State": "CO",
+      "County": "Arapahoe County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112295055",
+      "Name": "Flexential Nashville - Brentwood",
+      "Type": "point",
+      "Latitude": 35.972729,
+      "Longitude": -86.808495,
+      "State": "TN",
+      "County": "Williamson County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112361725",
+      "Name": "Flexential Raleigh",
+      "Type": "point",
+      "Latitude": 35.850528,
+      "Longitude": -78.829143,
+      "State": "NC",
+      "County": "Wake County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112380995",
+      "Name": "Flexential Tampa - West",
+      "Type": "point",
+      "Latitude": 28.037299,
+      "Longitude": -82.539978,
+      "State": "FL",
+      "County": "Hillsborough County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12112382397",
+      "Name": "Flexential Salt Lake City - Lindon",
+      "Type": "point",
+      "Latitude": 40.332648,
+      "Longitude": -111.727875,
+      "State": "UT",
+      "County": "Utah County",
+      "Operator": "Flexential"
+    },
+    {
+      "Id": "point/12221811811",
+      "Name": "Digital Realty New York JFK13",
+      "Type": "point",
+      "Latitude": 40.719928,
+      "Longitude": -74.004458,
+      "State": "NY",
+      "County": "New York County",
+      "Operator": "Digital Realty"
+    },
+    {
+      "Id": "point/12221880448",
+      "Name": "Digital Realty New York JFK12",
+      "Type": "point",
+      "Latitude": 40.717677,
+      "Longitude": -74.008441,
+      "State": "NY",
+      "County": "New York County",
+      "Operator": "Digital Realty"
+    },
+    {
+      "Id": "point/12331366645",
+      "Name": "CoreSite AT1",
+      "Type": "point",
+      "Latitude": 33.755986,
+      "Longitude": -84.391171,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "point/12387534800",
+      "Name": "UNM Data Center",
+      "Type": "point",
+      "Latitude": 35.086738,
+      "Longitude": -106.615348,
+      "State": "NM",
+      "County": "Bernalillo County",
+      "Operator": "UNM"
+    },
+    {
+      "Id": "point/12437277166",
+      "Name": "Prime Santa Clara",
+      "Type": "point",
+      "Latitude": 37.366662,
+      "Longitude": -121.962865,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": "Prime"
+    },
+    {
+      "Id": "point/12452254071",
+      "Name": "Open Data Centers Piscataway",
+      "Type": "point",
+      "Latitude": 40.55035,
+      "Longitude": -74.456856,
+      "State": "NJ",
+      "County": "Middlesex County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/12471740457",
+      "Name": "H5 Secaucus",
+      "Type": "point",
+      "Latitude": 40.785395,
+      "Longitude": -74.075012,
+      "State": "NJ",
+      "County": "Hudson County",
+      "Operator": "H5"
+    },
+    {
+      "Id": "point/12550746951",
+      "Name": "Forescout Technologies, Inc.",
+      "Type": "point",
+      "Latitude": 37.322868,
+      "Longitude": -121.947418,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/12682482760",
+      "Name": "Lumen Albany 4",
+      "Type": "point",
+      "Latitude": 42.735631,
+      "Longitude": -73.818665,
+      "State": "NY",
+      "County": "Albany County",
+      "Operator": "Lumen Technologies"
+    },
+    {
+      "Id": "point/12695496267",
+      "Name": "Equinix Chicago Data Center - CH1",
+      "Type": "point",
+      "Latitude": 41.853558,
+      "Longitude": -87.618048,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": "Equinix"
+    },
+    {
+      "Id": "point/12708029111",
+      "Name": "501 West",
+      "Type": "point",
+      "Latitude": 40.315558,
+      "Longitude": -74.668851,
+      "State": "NJ",
+      "County": "Mercer County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/12766117170",
+      "Name": "Dataverge",
+      "Type": "point",
+      "Latitude": 40.657696,
+      "Longitude": -74.004816,
+      "State": "NY",
+      "County": "Kings County",
+      "Operator": "Dataverge"
+    },
+    {
+      "Id": "point/12793428582",
+      "Name": "TulsaConnect DC3",
+      "Type": "point",
+      "Latitude": 36.099473,
+      "Longitude": -95.838283,
+      "State": "OK",
+      "County": "Tulsa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/13019681063",
+      "Name": "Comarch",
+      "Type": "point",
+      "Latitude": 33.356679,
+      "Longitude": -111.635236,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/13042311881",
+      "Name": "CoreSite - LA2",
+      "Type": "point",
+      "Latitude": 34.058479,
+      "Longitude": -118.235914,
+      "State": "CA",
+      "County": "Los Angeles County",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "point/13154826377",
+      "Name": "Equinix",
+      "Type": "point",
+      "Latitude": 39.013792,
+      "Longitude": -77.453798,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Equinix"
+    },
+    {
+      "Id": "point/13154826378",
+      "Name": "NTT Ashburn VA7 Data Center",
+      "Type": "point",
+      "Latitude": 39.016014,
+      "Longitude": -77.471954,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "NTT"
+    },
+    {
+      "Id": "point/13154826379",
+      "Name": "NTT VA11 Data Center",
+      "Type": "point",
+      "Latitude": 38.799973,
+      "Longitude": -77.609964,
+      "State": "VA",
+      "County": "Prince William County",
+      "Operator": "NTT"
+    },
+    {
+      "Id": "point/13226718075",
+      "Name": "Lumen Madison 1 Data Center",
+      "Type": "point",
+      "Latitude": 43.067716,
+      "Longitude": -89.392279,
+      "State": "WI",
+      "County": "Dane County",
+      "Operator": "Lumen Technologies"
+    },
+    {
+      "Id": "point/13311012216",
+      "Name": "Fiberhub LAS1",
+      "Type": "point",
+      "Latitude": 36.065941,
+      "Longitude": -115.139883,
+      "State": "NV",
+      "County": "Clark County",
+      "Operator": "Fiberhub"
+    },
+    {
+      "Id": "point/13409186015",
+      "Name": "DāStor: 3400 Horizon Drive",
+      "Type": "point",
+      "Latitude": 40.087919,
+      "Longitude": -75.33972,
+      "State": "PA",
+      "County": "Montgomery County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/13465438761",
+      "Name": "Rad Web Hosting",
+      "Type": "point",
+      "Latitude": 32.778447,
+      "Longitude": -96.798496,
+      "State": "TX",
+      "County": "Dallas County",
+      "Operator": ""
+    },
+    {
+      "Id": "point/13527396782",
+      "Name": "Unnamed data center",
+      "Type": "point",
+      "Latitude": 47.958744,
+      "Longitude": -122.191532,
+      "State": "WA",
+      "County": "Snohomish County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00009474864",
+      "Name": "Google Data Center",
+      "Type": "campus",
+      "Latitude": 35.894738,
+      "Longitude": -81.546515,
+      "State": "NC",
+      "County": "Caldwell County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00013924557",
+      "Name": "Project Alluvion",
+      "Type": "campus",
+      "Latitude": 41.515967,
+      "Longitude": -93.71183,
+      "State": "IA",
+      "County": "Polk County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00014593270",
+      "Name": "Apple - Maiden Data Center",
+      "Type": "campus",
+      "Latitude": 35.588771,
+      "Longitude": -81.261809,
+      "State": "NC",
+      "County": "Catawba County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00014997588",
+      "Name": "Meta Henrico Data Center",
+      "Type": "campus",
+      "Latitude": 37.482763,
+      "Longitude": -77.236455,
+      "State": "VA",
+      "County": "Henrico County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00018518989",
+      "Name": "Meta Huntsville Data Center",
+      "Type": "campus",
+      "Latitude": 34.844245,
+      "Longitude": -86.628317,
+      "State": "AL",
+      "County": "Madison County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00019988712",
+      "Name": "Meta Prineville Datacenter",
+      "Type": "campus",
+      "Latitude": 44.298443,
+      "Longitude": -120.886382,
+      "State": "OR",
+      "County": "Crook County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00019993392",
+      "Name": "Apple Prineville Datacenter",
+      "Type": "campus",
+      "Latitude": 44.284558,
+      "Longitude": -120.865883,
+      "State": "OR",
+      "County": "Crook County",
+      "Operator": "Apple"
+    },
+    {
+      "Id": "campus/00034770750",
+      "Name": "Hewlett-Packard",
+      "Type": "campus",
+      "Latitude": 34.082226,
+      "Longitude": -84.26745,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00231769626",
+      "Name": "Google Data Center The Dalles Oregon",
+      "Type": "campus",
+      "Latitude": 45.632048,
+      "Longitude": -121.201302,
+      "State": "OR",
+      "County": "Wasco County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00283051472",
+      "Name": "Intergate Quincy Data Center",
+      "Type": "campus",
+      "Latitude": 47.245327,
+      "Longitude": -119.815931,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": "Sabey Data Centers"
+    },
+    {
+      "Id": "campus/00283051474",
+      "Name": "H5 Data Center",
+      "Type": "campus",
+      "Latitude": 47.251411,
+      "Longitude": -119.818753,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": "Intuit"
+    },
+    {
+      "Id": "campus/00283051477",
+      "Name": "Yahoo Data Center",
+      "Type": "campus",
+      "Latitude": 47.246985,
+      "Longitude": -119.827782,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": "Yahoo"
+    },
+    {
+      "Id": "campus/00283051487",
+      "Name": "NTTData Data Center",
+      "Type": "campus",
+      "Latitude": 47.24436,
+      "Longitude": -119.864633,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00414055237",
+      "Name": "Microsoft CYS Datacenter",
+      "Type": "campus",
+      "Latitude": 41.123414,
+      "Longitude": -104.905302,
+      "State": "WY",
+      "County": "Laramie County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00450078003",
+      "Name": "Equinix CU2",
+      "Type": "campus",
+      "Latitude": 38.454937,
+      "Longitude": -77.978187,
+      "State": "VA",
+      "County": "Culpeper County",
+      "Operator": "Equinix"
+    },
+    {
+      "Id": "campus/00460053028",
+      "Name": "Amazon Web Services Datacenter Complex",
+      "Type": "campus",
+      "Latitude": 39.026575,
+      "Longitude": -77.451065,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Amazon Web Services"
+    },
+    {
+      "Id": "campus/00460053030",
+      "Name": "Amazon Web Services",
+      "Type": "campus",
+      "Latitude": 39.02887,
+      "Longitude": -77.458662,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Amazon Web Services"
+    },
+    {
+      "Id": "campus/00460056018",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 38.986502,
+      "Longitude": -77.442196,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00460067220",
+      "Name": "Amazon Web Services Datacenter Complex",
+      "Type": "campus",
+      "Latitude": 40.093883,
+      "Longitude": -82.751711,
+      "State": "OH",
+      "County": "Licking County",
+      "Operator": "Amazon Web Services"
+    },
+    {
+      "Id": "campus/00460067225",
+      "Name": "Amazon AWS: Hilliard Data Center",
+      "Type": "campus",
+      "Latitude": 40.059902,
+      "Longitude": -83.134258,
+      "State": "OH",
+      "County": "Franklin County",
+      "Operator": "Amazon Web Services us-east-2 datacenter"
+    },
+    {
+      "Id": "campus/00460167190",
+      "Name": "Intergate Columbia",
+      "Type": "campus",
+      "Latitude": 47.407588,
+      "Longitude": -120.191731,
+      "State": "WA",
+      "County": "Douglas County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00495115494",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 34.047915,
+      "Longitude": -118.255569,
+      "State": "CA",
+      "County": "Los Angeles County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00545730285",
+      "Name": "Altoona Meta Data Center",
+      "Type": "campus",
+      "Latitude": 41.669694,
+      "Longitude": -93.511439,
+      "State": "IA",
+      "County": "Polk County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00567575428",
+      "Name": "Apple Mesa Data Center",
+      "Type": "campus",
+      "Latitude": 33.346798,
+      "Longitude": -111.604318,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "Apple"
+    },
+    {
+      "Id": "campus/00578412815",
+      "Name": "Meta Los Lunas Data Center",
+      "Type": "campus",
+      "Latitude": 34.830228,
+      "Longitude": -106.779896,
+      "State": "NM",
+      "County": "Valencia County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00578435601",
+      "Name": "Google Datacenter - Douglas County",
+      "Type": "campus",
+      "Latitude": 33.75059,
+      "Longitude": -84.585223,
+      "State": "GA",
+      "County": "Douglas County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00578438011",
+      "Name": "Google",
+      "Type": "campus",
+      "Latitude": 41.221658,
+      "Longitude": -95.864498,
+      "State": "IA",
+      "County": "Pottawattamie County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00626226408",
+      "Name": "Google Berkeley County Data Center",
+      "Type": "campus",
+      "Latitude": 33.06378,
+      "Longitude": -80.042159,
+      "State": "SC",
+      "County": "Berkeley County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00635022480",
+      "Name": "Ascent - Atlanta Data Center",
+      "Type": "campus",
+      "Latitude": 34.057137,
+      "Longitude": -84.273025,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": "Ascent"
+    },
+    {
+      "Id": "campus/00640148472",
+      "Name": "CyrusOne Quincy",
+      "Type": "campus",
+      "Latitude": 47.243696,
+      "Longitude": -119.869604,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": "CyrusOne"
+    },
+    {
+      "Id": "campus/00649365745",
+      "Name": "NTT Ashburn Campus",
+      "Type": "campus",
+      "Latitude": 39.01773,
+      "Longitude": -77.471981,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00675108684",
+      "Name": "Microsoft Boydton Data Center",
+      "Type": "campus",
+      "Latitude": 36.685373,
+      "Longitude": -78.376553,
+      "State": "VA",
+      "County": "Mecklenburg County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00688722307",
+      "Name": "Bank of America Data Center",
+      "Type": "campus",
+      "Latitude": 37.495809,
+      "Longitude": -77.238286,
+      "State": "VA",
+      "County": "Henrico County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00696985482",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 38.999459,
+      "Longitude": -77.449876,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00696992451",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 38.790982,
+      "Longitude": -77.548317,
+      "State": "VA",
+      "County": "Prince William County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00697021949",
+      "Name": "Amazon",
+      "Type": "campus",
+      "Latitude": 38.815816,
+      "Longitude": -77.652696,
+      "State": "VA",
+      "County": "Prince William County",
+      "Operator": "Amazon"
+    },
+    {
+      "Id": "campus/00700001774",
+      "Name": "Microsoft MWH Data Center",
+      "Type": "campus",
+      "Latitude": 47.237769,
+      "Longitude": -119.88771,
+      "State": "WA",
+      "County": "Grant County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00700431553",
+      "Name": "Google Taylor Lake Data Center",
+      "Type": "campus",
+      "Latitude": 45.638529,
+      "Longitude": -121.202404,
+      "State": "OR",
+      "County": "Wasco County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00706726088",
+      "Name": "Stonewall Creek Business Park",
+      "Type": "campus",
+      "Latitude": 39.051432,
+      "Longitude": -77.5394,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00708155014",
+      "Name": "QTS Richmond Data Center",
+      "Type": "campus",
+      "Latitude": 37.489001,
+      "Longitude": -77.245886,
+      "State": "VA",
+      "County": "Henrico County",
+      "Operator": "Quality Technology Services"
+    },
+    {
+      "Id": "campus/00708931343",
+      "Name": "Google Montgomery Data Center",
+      "Type": "campus",
+      "Latitude": 36.628576,
+      "Longitude": -87.260011,
+      "State": "TN",
+      "County": "Montgomery County",
+      "Operator": "Google LLC"
+    },
+    {
+      "Id": "campus/00711811006",
+      "Name": "University Corporation for Atmospheric Research",
+      "Type": "campus",
+      "Latitude": 41.1287,
+      "Longitude": -104.897032,
+      "State": "WY",
+      "County": "Laramie County",
+      "Operator": "University Corporation for Atmospheric Research"
+    },
+    {
+      "Id": "campus/00714120969",
+      "Name": "DataBank Plano Data Center",
+      "Type": "campus",
+      "Latitude": 33.087569,
+      "Longitude": -96.815131,
+      "State": "TX",
+      "County": "Collin County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00714139864",
+      "Name": "Equinix",
+      "Type": "campus",
+      "Latitude": 40.775068,
+      "Longitude": -74.068677,
+      "State": "NJ",
+      "County": "Hudson County",
+      "Operator": "Equinix"
+    },
+    {
+      "Id": "campus/00714622339",
+      "Name": "Google Data Center",
+      "Type": "campus",
+      "Latitude": 38.942771,
+      "Longitude": -77.52625,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00714622340",
+      "Name": "Amazon Fadeley III",
+      "Type": "campus",
+      "Latitude": 38.948332,
+      "Longitude": -77.521599,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00714776107",
+      "Name": "Skybox Houston One",
+      "Type": "campus",
+      "Latitude": 29.802868,
+      "Longitude": -95.75545,
+      "State": "TX",
+      "County": "Harris County",
+      "Operator": "Skybox"
+    },
+    {
+      "Id": "campus/00714889192",
+      "Name": "Google Jackson County Data Center",
+      "Type": "campus",
+      "Latitude": 34.914334,
+      "Longitude": -85.748261,
+      "State": "AL",
+      "County": "Jackson County",
+      "Operator": "Google LLC"
+    },
+    {
+      "Id": "campus/00714941629",
+      "Name": "Sarpy Meta Data Center",
+      "Type": "campus",
+      "Latitude": 41.121754,
+      "Longitude": -96.143721,
+      "State": "NE",
+      "County": "Sarpy County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00715098032",
+      "Name": "T5 Charlotte Campus",
+      "Type": "campus",
+      "Latitude": 35.25045,
+      "Longitude": -81.395009,
+      "State": "NC",
+      "County": "Cleveland County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00723117951",
+      "Name": "STACK New Albany",
+      "Type": "campus",
+      "Latitude": 40.106354,
+      "Longitude": -82.800748,
+      "State": "OH",
+      "County": "Franklin County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00795853621",
+      "Name": "Sarpy Meta Data Center",
+      "Type": "campus",
+      "Latitude": 41.121947,
+      "Longitude": -96.133644,
+      "State": "NE",
+      "County": "Sarpy County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00813688320",
+      "Name": "Actapio",
+      "Type": "campus",
+      "Latitude": 47.407417,
+      "Longitude": -120.214134,
+      "State": "WA",
+      "County": "Douglas County",
+      "Operator": "Actapio"
+    },
+    {
+      "Id": "campus/00819981908",
+      "Name": "TierPoint",
+      "Type": "campus",
+      "Latitude": 35.92451,
+      "Longitude": -86.855687,
+      "State": "TN",
+      "County": "Williamson County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00826001605",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 36.023219,
+      "Longitude": -86.791532,
+      "State": "TN",
+      "County": "Williamson County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00827888890",
+      "Name": "EdgeCore Digital",
+      "Type": "campus",
+      "Latitude": 33.344298,
+      "Longitude": -111.621964,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00830885779",
+      "Name": "Project Osmium",
+      "Type": "campus",
+      "Latitude": 41.498213,
+      "Longitude": -93.788565,
+      "State": "IA",
+      "County": "Madison County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00836908998",
+      "Name": "Sungard Systems International",
+      "Type": "campus",
+      "Latitude": 33.404716,
+      "Longitude": -86.911457,
+      "State": "AL",
+      "County": "Jefferson County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00840582927",
+      "Name": "Middletown Data Center",
+      "Type": "campus",
+      "Latitude": 39.017644,
+      "Longitude": -78.29096,
+      "State": "VA",
+      "County": "Frederick County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00844359205",
+      "Name": "Google Data Center",
+      "Type": "campus",
+      "Latitude": 36.057797,
+      "Longitude": -115.009052,
+      "State": "NV",
+      "County": "Clark County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00876120402",
+      "Name": "DBT Data - Harrisonburg Center",
+      "Type": "campus",
+      "Latitude": 38.462545,
+      "Longitude": -78.856797,
+      "State": "VA",
+      "County": "Harrisonburg city",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00883809862",
+      "Name": "Facebook Forest City Data Center",
+      "Type": "campus",
+      "Latitude": 35.315698,
+      "Longitude": -81.824747,
+      "State": "NC",
+      "County": "Rutherford County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/00897226573",
+      "Name": "Arcola Tech Park",
+      "Type": "campus",
+      "Latitude": 38.949282,
+      "Longitude": -77.555356,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00923167491",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 35.179383,
+      "Longitude": -80.570175,
+      "State": "NC",
+      "County": "Union County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00931729011",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 33.008953,
+      "Longitude": -96.676104,
+      "State": "TX",
+      "County": "Collin County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00943987942",
+      "Name": "Wave Broadband Tahoma Terra Facility",
+      "Type": "campus",
+      "Latitude": 46.941424,
+      "Longitude": -122.625044,
+      "State": "WA",
+      "County": "Thurston County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00958153769",
+      "Name": "DLI ONE",
+      "Type": "campus",
+      "Latitude": 32.498096,
+      "Longitude": -84.883571,
+      "State": "GA",
+      "County": "Muscogee County",
+      "Operator": "DLI ONE"
+    },
+    {
+      "Id": "campus/00998245264",
+      "Name": "Microsoft Data Center - Hoffman Estates",
+      "Type": "campus",
+      "Latitude": 42.076952,
+      "Longitude": -88.133891,
+      "State": "IL",
+      "County": "Cook County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01019770124",
+      "Name": "DeKalb Meta Data Center",
+      "Type": "campus",
+      "Latitude": 41.88904,
+      "Longitude": -88.728569,
+      "State": "IL",
+      "County": "DeKalb County",
+      "Operator": "Meta Platforms"
+    },
+    {
+      "Id": "campus/01020953454",
+      "Name": "Digital Loudoun Plaza",
+      "Type": "campus",
+      "Latitude": 39.004679,
+      "Longitude": -77.48498,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01020953461",
+      "Name": "Digital Loudoun Plaza",
+      "Type": "campus",
+      "Latitude": 39.001698,
+      "Longitude": -77.481595,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01022744244",
+      "Name": "AWS",
+      "Type": "campus",
+      "Latitude": 38.981034,
+      "Longitude": -77.417795,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01022744248",
+      "Name": "AWS",
+      "Type": "campus",
+      "Latitude": 38.98783,
+      "Longitude": -77.411109,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01022757169",
+      "Name": "AWS",
+      "Type": "campus",
+      "Latitude": 38.981619,
+      "Longitude": -77.426058,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01022757170",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 38.984732,
+      "Longitude": -77.425784,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01035123482",
+      "Name": "Meta Eagle Mountain Data Center",
+      "Type": "campus",
+      "Latitude": 40.268191,
+      "Longitude": -112.017719,
+      "State": "UT",
+      "County": "Utah County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01038780426",
+      "Name": "Sarpy Meta Data Center",
+      "Type": "campus",
+      "Latitude": 41.114107,
+      "Longitude": -96.143656,
+      "State": "NE",
+      "County": "Sarpy County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01054387470",
+      "Name": "Meta Stanton Springs Data Center",
+      "Type": "campus",
+      "Latitude": 33.600761,
+      "Longitude": -83.700342,
+      "State": "GA",
+      "County": "Newton County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01083297858",
+      "Name": "Meta Data Center",
+      "Type": "campus",
+      "Latitude": 33.343592,
+      "Longitude": -111.630306,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01126774147",
+      "Name": "Meta Kansas City Data Center",
+      "Type": "campus",
+      "Latitude": 39.322352,
+      "Longitude": -94.595558,
+      "State": "MO",
+      "County": "Clay County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01161730862",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 38.957335,
+      "Longitude": -77.497593,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01178649864",
+      "Name": "Meta Kuna Data Center",
+      "Type": "campus",
+      "Latitude": 43.463141,
+      "Longitude": -116.267507,
+      "State": "ID",
+      "County": "Ada County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01207052719",
+      "Name": "QTS Suwanee",
+      "Type": "campus",
+      "Latitude": 34.036231,
+      "Longitude": -84.059266,
+      "State": "GA",
+      "County": "Gwinnett County",
+      "Operator": "Quality Technology Services"
+    },
+    {
+      "Id": "campus/01213758201",
+      "Name": "Gallatin Data Center",
+      "Type": "campus",
+      "Latitude": 36.408654,
+      "Longitude": -86.370314,
+      "State": "TN",
+      "County": "Sumner County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01227539675",
+      "Name": "Equinix DC14",
+      "Type": "campus",
+      "Latitude": 38.803345,
+      "Longitude": -77.510616,
+      "State": "VA",
+      "County": "Prince William County",
+      "Operator": "Equinix"
+    },
+    {
+      "Id": "campus/01254161871",
+      "Name": "Dynamics Mining",
+      "Type": "campus",
+      "Latitude": 37.362991,
+      "Longitude": -87.547121,
+      "State": "KY",
+      "County": "Hopkins County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01281982556",
+      "Name": "Google Lockbourne, OH",
+      "Type": "campus",
+      "Latitude": 39.848753,
+      "Longitude": -82.996161,
+      "State": "OH",
+      "County": "Franklin County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/01281982572",
+      "Name": "Amazon New Albany: Jug and Beach Road",
+      "Type": "campus",
+      "Latitude": 40.099074,
+      "Longitude": -82.751474,
+      "State": "OH",
+      "County": "Licking County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01282875386",
+      "Name": "MineOne Wyoming Data Center",
+      "Type": "campus",
+      "Latitude": 41.125124,
+      "Longitude": -104.894984,
+      "State": "WY",
+      "County": "Laramie County",
+      "Operator": "MineOne"
+    },
+    {
+      "Id": "campus/01292169104",
+      "Name": "T5@Cleveland",
+      "Type": "campus",
+      "Latitude": 41.442495,
+      "Longitude": -81.802852,
+      "State": "OH",
+      "County": "Cuyahoga County",
+      "Operator": "T5 Data Centers"
+    },
+    {
+      "Id": "campus/01301559332",
+      "Name": "MARA Data Center",
+      "Type": "campus",
+      "Latitude": 32.341745,
+      "Longitude": -97.731228,
+      "State": "TX",
+      "County": "Hood County",
+      "Operator": "Marathon Digital Holdings"
+    },
+    {
+      "Id": "campus/01312295357",
+      "Name": "Meta Aiken Data Center",
+      "Type": "campus",
+      "Latitude": 33.642273,
+      "Longitude": -81.842627,
+      "State": "SC",
+      "County": "Aiken County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01314355599",
+      "Name": "Switch Las Vegas 12",
+      "Type": "campus",
+      "Latitude": 36.05813,
+      "Longitude": -115.210389,
+      "State": "NV",
+      "County": "Clark County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01333289545",
+      "Name": "Meta Rosemount Data Center",
+      "Type": "campus",
+      "Latitude": 44.73503,
+      "Longitude": -93.062627,
+      "State": "MN",
+      "County": "Dakota County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01343769701",
+      "Name": "QTS Ashburn-Shellhorn",
+      "Type": "campus",
+      "Latitude": 38.998537,
+      "Longitude": -77.474942,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01343774537",
+      "Name": "CloudHQ Ashburn Campus",
+      "Type": "campus",
+      "Latitude": 39.010718,
+      "Longitude": -77.462113,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01344366214",
+      "Name": "CyrusOne SAT10 & SAT11",
+      "Type": "campus",
+      "Latitude": 29.418349,
+      "Longitude": -98.787805,
+      "State": "TX",
+      "County": "Bexar County",
+      "Operator": "CyrusOne"
+    },
+    {
+      "Id": "campus/01344376232",
+      "Name": "NTT Silicon Valley data center campus",
+      "Type": "campus",
+      "Latitude": 37.368974,
+      "Longitude": -121.955364,
+      "State": "CA",
+      "County": "Santa Clara County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01346610234",
+      "Name": "CyrusOne Cincinnati-Hamilton CIN4",
+      "Type": "campus",
+      "Latitude": 39.385239,
+      "Longitude": -84.566131,
+      "State": "OH",
+      "County": "Butler County",
+      "Operator": "CyrusOne"
+    },
+    {
+      "Id": "campus/01377162298",
+      "Name": "Meta Bowling Green Data Center",
+      "Type": "campus",
+      "Latitude": 41.465298,
+      "Longitude": -83.638356,
+      "State": "OH",
+      "County": "Wood County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01387391200",
+      "Name": "True North Data Centers",
+      "Type": "campus",
+      "Latitude": 39.043726,
+      "Longitude": -77.537412,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "True North Data Solutions"
+    },
+    {
+      "Id": "campus/01422191450",
+      "Name": "Applied Digital / Ellendale Data Center",
+      "Type": "campus",
+      "Latitude": 46.013549,
+      "Longitude": -98.572441,
+      "State": "ND",
+      "County": "Dickey County",
+      "Operator": "Applied Digital"
+    },
+    {
+      "Id": "campus/01450418654",
+      "Name": "Riot Rockdale",
+      "Type": "campus",
+      "Latitude": 30.573315,
+      "Longitude": -97.080185,
+      "State": "TX",
+      "County": "Milam County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01450422488",
+      "Name": "Riot Corsiana",
+      "Type": "campus",
+      "Latitude": 31.969859,
+      "Longitude": -96.513289,
+      "State": "TX",
+      "County": "Navarro County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01450788161",
+      "Name": "Riot Kentucky",
+      "Type": "campus",
+      "Latitude": 37.089239,
+      "Longitude": -88.703058,
+      "State": "KY",
+      "County": "McCracken County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01453996659",
+      "Name": "Meta Beaver Dam Data Center",
+      "Type": "campus",
+      "Latitude": 43.510374,
+      "Longitude": -88.816522,
+      "State": "WI",
+      "County": "Dodge County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01455907959",
+      "Name": "Meta Cheyenne Data Center",
+      "Type": "campus",
+      "Latitude": 41.077904,
+      "Longitude": -104.825498,
+      "State": "WY",
+      "County": "Laramie County",
+      "Operator": "Meta"
+    },
+    {
+      "Id": "campus/01459680304",
+      "Name": "Newrays Two LLC Mining",
+      "Type": "campus",
+      "Latitude": 36.327032,
+      "Longitude": -88.320073,
+      "State": "TN",
+      "County": "Henry County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01459880367",
+      "Name": "Amazon Canton Data Center",
+      "Type": "campus",
+      "Latitude": 32.597993,
+      "Longitude": -90.091852,
+      "State": "MS",
+      "County": "Madison County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01465196735",
+      "Name": "QTS North HIL3 North Building",
+      "Type": "campus",
+      "Latitude": 45.572028,
+      "Longitude": -122.918489,
+      "State": "OR",
+      "County": "Washington County",
+      "Operator": "Quality Technology Services"
+    },
+    {
+      "Id": "campus/01465196736",
+      "Name": "QTS North HIL3 South Building",
+      "Type": "campus",
+      "Latitude": 45.570077,
+      "Longitude": -122.919898,
+      "State": "OR",
+      "County": "Washington County",
+      "Operator": "Quality Technology Services"
+    },
+    {
+      "Id": "campus/00254756938",
+      "Name": "CenturyLink",
+      "Type": "campus",
+      "Latitude": 36.143716,
+      "Longitude": -115.083386,
+      "State": "NV",
+      "County": "Clark County",
+      "Operator": "Lumen Technologies"
+    },
+    {
+      "Id": "campus/00509611414",
+      "Name": "Texas Cryptologic Center",
+      "Type": "campus",
+      "Latitude": 29.447408,
+      "Longitude": -98.640688,
+      "State": "TX",
+      "County": "Bexar County",
+      "Operator": "National Security Agency"
+    },
+    {
+      "Id": "campus/00518921099",
+      "Name": "Google Data Center",
+      "Type": "campus",
+      "Latitude": 33.353976,
+      "Longitude": -111.675911,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00680666647",
+      "Name": "Centeris",
+      "Type": "campus",
+      "Latitude": 47.159592,
+      "Longitude": -122.279684,
+      "State": "WA",
+      "County": "Pierce County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00685011021",
+      "Name": "Iron Mountain AZP-2",
+      "Type": "campus",
+      "Latitude": 33.452141,
+      "Longitude": -111.977305,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "Iron Mountain"
+    },
+    {
+      "Id": "campus/00713411278",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 30.207138,
+      "Longitude": -97.70067,
+      "State": "TX",
+      "County": "Travis County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00713411279",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 30.205951,
+      "Longitude": -97.697933,
+      "State": "TX",
+      "County": "Travis County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00714139868",
+      "Name": "CoreSite Secaucus Campus",
+      "Type": "campus",
+      "Latitude": 40.784334,
+      "Longitude": -74.065268,
+      "State": "NJ",
+      "County": "Hudson County",
+      "Operator": "CoreSite"
+    },
+    {
+      "Id": "campus/00844391357",
+      "Name": "Google Data Center",
+      "Type": "campus",
+      "Latitude": 40.058207,
+      "Longitude": -82.766211,
+      "State": "OH",
+      "County": "Franklin County",
+      "Operator": "Google"
+    },
+    {
+      "Id": "campus/00897226569",
+      "Name": "Microsoft Data Center",
+      "Type": "campus",
+      "Latitude": 38.949312,
+      "Longitude": -77.559485,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Microsoft"
+    },
+    {
+      "Id": "campus/00930540164",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 33.1536,
+      "Longitude": -117.238846,
+      "State": "CA",
+      "County": "San Diego County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00936368014",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 40.524214,
+      "Longitude": -74.54802,
+      "State": "NJ",
+      "County": "Somerset County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/00989352911",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 40.543339,
+      "Longitude": -74.538435,
+      "State": "NJ",
+      "County": "Somerset County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01012918195",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 34.060985,
+      "Longitude": -84.273982,
+      "State": "GA",
+      "County": "Fulton County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01052182309",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 33.493406,
+      "Longitude": -112.070615,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01092757323",
+      "Name": "Compute North",
+      "Type": "campus",
+      "Latitude": 40.725923,
+      "Longitude": -99.038329,
+      "State": "NE",
+      "County": "Buffalo County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01226436457",
+      "Name": "CyrusOne OCB1 Council Bluffs",
+      "Type": "campus",
+      "Latitude": 41.212214,
+      "Longitude": -95.878019,
+      "State": "IA",
+      "County": "Pottawattamie County",
+      "Operator": "CyrusOne"
+    },
+    {
+      "Id": "campus/01317915930",
+      "Name": "Centersquare Ashburn IAD4 Data Center",
+      "Type": "campus",
+      "Latitude": 39.021948,
+      "Longitude": -77.453194,
+      "State": "VA",
+      "County": "Loudoun County",
+      "Operator": "Centersquare"
+    },
+    {
+      "Id": "campus/01339825480",
+      "Name": "Unnamed data center",
+      "Type": "campus",
+      "Latitude": 41.342576,
+      "Longitude": -96.091326,
+      "State": "NE",
+      "County": "Douglas County",
+      "Operator": ""
+    },
+    {
+      "Id": "campus/01356594646",
+      "Name": "NTT PH1 Datacenter",
+      "Type": "campus",
+      "Latitude": 33.353821,
+      "Longitude": -111.612343,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "NTT"
+    },
+    {
+      "Id": "campus/01357825755",
+      "Name": "Iron Mountain AZP-1",
+      "Type": "campus",
+      "Latitude": 33.454488,
+      "Longitude": -111.976455,
+      "State": "AZ",
+      "County": "Maricopa County",
+      "Operator": "Iron Mountain"
+    }
+  ]
+}

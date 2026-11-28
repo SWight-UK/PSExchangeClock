@@ -1,0 +1,7 @@
+{
+  "base": "EUR",
+  "quotes": ["USD"],
+  "providers": ["ECB"],
+  "start_date": "1999-01-04",
+  "end_date": "2026-11-13"
+}

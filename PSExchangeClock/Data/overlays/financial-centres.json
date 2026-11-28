@@ -1,0 +1,110 @@
+{
+  "_metadata": {
+    "sourceId": "project-map-locations",
+    "attribution": "PSExchangeClock project; approximate city-level points, not exchange premises.",
+    "coverage": "Selected financial hubs represented in the existing exchange catalog; not a comprehensive global directory.",
+    "curationStatus": "curated"
+  },
+  "Centres": [
+    {
+      "Id": "new-york",
+      "Name": "New York",
+      "Latitude": 40.7069,
+      "Longitude": -74.0113,
+      "ExchangeIds": ["XNYS", "XNAS"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "london",
+      "Name": "London",
+      "Latitude": 51.5155,
+      "Longitude": -0.0922,
+      "ExchangeIds": ["XLON"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "paris",
+      "Name": "Paris",
+      "Latitude": 48.8698,
+      "Longitude": 2.3371,
+      "ExchangeIds": ["XPAR"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "frankfurt",
+      "Name": "Frankfurt",
+      "Latitude": 50.11,
+      "Longitude": 8.68,
+      "ExchangeIds": ["XETR"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "zurich",
+      "Name": "Zurich",
+      "Latitude": 47.38,
+      "Longitude": 8.54,
+      "ExchangeIds": ["XSWX"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "tokyo",
+      "Name": "Tokyo",
+      "Latitude": 35.6814,
+      "Longitude": 139.7637,
+      "ExchangeIds": ["XTKS"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "hong-kong",
+      "Name": "Hong Kong",
+      "Latitude": 22.29,
+      "Longitude": 114.16,
+      "ExchangeIds": ["XHKG"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "mumbai",
+      "Name": "Mumbai",
+      "Latitude": 18.93,
+      "Longitude": 72.83,
+      "ExchangeIds": ["XBOM", "XNSE"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "singapore",
+      "Name": "Singapore",
+      "Latitude": 1.28,
+      "Longitude": 103.85,
+      "ExchangeIds": ["XSES"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    },
+    {
+      "Id": "sao-paulo",
+      "Name": "Sao Paulo",
+      "Latitude": -23.5505,
+      "Longitude": -46.6333,
+      "ExchangeIds": ["BVMF"],
+      "SourceId": "project-map-locations",
+      "Attribution": "PSExchangeClock project; approximate city-level point, not an exchange address.",
+      "CurationStatus": "curated"
+    }
+  ]
+}

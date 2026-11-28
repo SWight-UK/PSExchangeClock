@@ -1,0 +1,30 @@
+{
+  "_metadata": {
+    "sourceId": "project-map-locations",
+    "attribution": "PSExchangeClock project; approximate city-level points, not exchange premises",
+    "coverage": "20 supported exchanges; coordinates are locally curated, may be inaccurate, and do not claim venue-level precision.",
+    "curationStatus": "curated"
+  },
+  "Locations": [
+    { "Code": "XNYS", "DisplayName": "New York Stock Exchange", "City": "New York", "Latitude": 40.7069, "Longitude": -74.0113 },
+    { "Code": "XNAS", "DisplayName": "NASDAQ", "City": "New York", "Latitude": 40.7569, "Longitude": -73.9897 },
+    { "Code": "XLON", "DisplayName": "London Stock Exchange", "City": "London", "Latitude": 51.5155, "Longitude": -0.0922 },
+    { "Code": "XPAR", "DisplayName": "Euronext Paris", "City": "Paris", "Latitude": 48.8698, "Longitude": 2.3371 },
+    { "Code": "XTKS", "DisplayName": "Tokyo Stock Exchange", "City": "Tokyo", "Latitude": 35.6814, "Longitude": 139.7637 },
+    { "Code": "XSHG", "DisplayName": "Shanghai Stock Exchange", "City": "Shanghai", "Latitude": 31.232, "Longitude": 121.4758 },
+    { "Code": "XHKG", "DisplayName": "Hong Kong Stock Exchange", "City": "Hong Kong", "Latitude": 22.286, "Longitude": 114.158 },
+    { "Code": "XTSE", "DisplayName": "Toronto Stock Exchange", "City": "Toronto", "Latitude": 43.649, "Longitude": -79.3832 },
+    { "Code": "XETR", "DisplayName": "Frankfurt Stock Exchange (XETRA)", "City": "Frankfurt", "Latitude": 50.1109, "Longitude": 8.6821 },
+    { "Code": "XASX", "DisplayName": "Australian Securities Exchange", "City": "Sydney", "Latitude": -33.8666, "Longitude": 151.2073 },
+    { "Code": "XBOM", "DisplayName": "Bombay Stock Exchange", "City": "Mumbai", "Latitude": 18.9262, "Longitude": 72.8333 },
+    { "Code": "XNSE", "DisplayName": "National Stock Exchange of India", "City": "Mumbai", "Latitude": 19.0553, "Longitude": 72.8629 },
+    { "Code": "XKRX", "DisplayName": "Korea Exchange", "City": "Seoul", "Latitude": 37.5242, "Longitude": 127.0507 },
+    { "Code": "XSWX", "DisplayName": "SIX Swiss Exchange", "City": "Zurich", "Latitude": 47.3769, "Longitude": 8.5417 },
+    { "Code": "XJSE", "DisplayName": "Johannesburg Stock Exchange", "City": "Johannesburg", "Latitude": -26.2023, "Longitude": 28.0436 },
+    { "Code": "BVMF", "DisplayName": "B3 - Brasil Bolsa Balcao", "City": "Sao Paulo", "Latitude": -23.5481, "Longitude": -46.6335 },
+    { "Code": "XMEX", "DisplayName": "Mexican Stock Exchange", "City": "Mexico City", "Latitude": 19.4213, "Longitude": -99.1667 },
+    { "Code": "XSES", "DisplayName": "Singapore Exchange", "City": "Singapore", "Latitude": 1.2833, "Longitude": 103.8494 },
+    { "Code": "XTAI", "DisplayName": "Taiwan Stock Exchange", "City": "Taipei", "Latitude": 25.0407, "Longitude": 121.5141 },
+    { "Code": "XMOS", "DisplayName": "Moscow Exchange", "City": "Moscow", "Latitude": 55.7558, "Longitude": 37.6173 }
+  ]
+}

@@ -1,0 +1,139 @@
+TOPIC
+    about_PSExchangeClock
+
+SHORT DESCRIPTION
+    A desktop dashboard for global market hours, free market data, financial
+    news, delayed daily history, and an infrastructure map, built in
+    PowerShell and WPF.
+
+LONG DESCRIPTION
+    PSExchangeClock started as a countdown timer for the London Stock Exchange
+    close. It is now a hobby dashboard that shows when 20 major exchanges open
+    and close, with market data from free sources and a map of the
+    infrastructure behind global markets. It is maintained as a single-person
+    side project and favours free, public data that has been reviewed for
+    personal use.
+
+    The data is informational: delayed or reference values, not investment
+    advice and not suitable for trading decisions.
+
+DASHBOARD TABS
+    Dashboard
+        Countdown cards with colour-coded status for 20 exchanges, lunch breaks
+        for Tokyo, Shanghai, and Hong Kong, world clocks, the map, and the
+        Market Data panel. Drag the panel's left edge to widen it (260 px to
+        80% of the window).
+
+    All Exchanges
+        Sortable, filterable table of exchanges, sessions, and local times.
+
+    Market Overview
+        Session state by region, with source and freshness notes.
+
+    Historical Data
+        Delayed daily charts with axis labels, a legend, a crosshair at the
+        inspected point, zoom, and pan. Ranges run from 1 day to 5 years, or
+        a custom date range. Instruments:
+            * ECB euro reference rates: EUR/USD, EUR/GBP, EUR/JPY, EUR/CHF,
+              EUR/CNY, EUR/AUD, EUR/CAD, EUR/INR (no key needed)
+            * FRED series: S&P 500, NASDAQ Composite, Dow Jones, Nikkei 225,
+              VIX, US 10-year Treasury yield, WTI and Brent crude, Henry Hub
+              natural gas (free FRED key needed)
+        History is cached locally and is only requested when you press
+        Refresh.
+
+    Settings
+        Notification thresholds (30, 15, 5 minutes), always-on-top, map grid,
+        API keys with "Get a free key" links, and the key storage backend.
+
+MAP
+    Flat or globe projection, mouse-wheel zoom, drag to pan or rotate, and
+    four styles: Earth at Night, Blue Marble, Vector Dark, Minimal.
+
+    Overlays (Overlays menu on the map toolbar):
+        * Exchange locations and global financial centres
+        * Day/night terminator, approximate UTC bands, time zone boundaries,
+          and political borders
+        * Earthquakes (USGS), volcanoes (Smithsonian GVP), and natural events
+          (GDACS, NASA EONET)
+        * Conflict zones (bundled snapshot)
+        * Submarine cables, power plants by fuel type (WRI), and U.S.
+          datacentres (IM3 Data Center Atlas)
+
+MARKET DATA PANEL
+    News         15 feeds from central banks (ECB, Federal Reserve, Bank of
+                 England), regulators and statistics agencies (SEC, BEA,
+                 Census, EIA, NIST, NASA), and NPR, DW, and PBS headlines.
+                 Source and category filters are in a collapsible section.
+    Forex        ECB reference rates, plus AED, SAR, and TWD from Alpha
+                 Vantage.
+    Crypto       CoinMarketCap top 10 (free Basic key), at most once per
+                 15 minutes.
+    Indices      8 FRED series, plus 8 regional ETF proxies from Alpha
+                 Vantage. ETF proxies are fund prices that track a market,
+                 not index levels.
+    Commodities  10 FRED energy and agricultural series.
+    Stocks       Alpha Vantage quotes for your own watchlists and presets.
+
+    Each panel shows its source, last successful update, and a cached,
+    partial, or unavailable status when a source is rate-limited or offline.
+
+DATA SOURCES AND RIGHTS
+    Every source is listed in the module's Data\data-source-register.json
+    with its terms, quota notes, and approved uses. A source is only shown
+    once it has been reviewed for display. Sources that are not approved
+    (for example Twelve Data's free tier, or the BBC and CNBC feeds) stay
+    switched off.
+
+    Alpha Vantage's free tier allows 25 requests per day, shared between
+    Stocks, ETF proxies, and extra FX pairs. Supplements are fetched at most
+    once per UTC day and stop at the first quota notice.
+
+REQUIREMENTS
+    PowerShell 7+ on Windows (WPF requires Windows).
+    Internet access for market data, news, and live overlays. Exchange hours
+    and bundled overlays work offline.
+
+    Optional free API keys, entered in the Settings tab:
+        FRED            Indices, commodities, FRED history
+                        https://fred.stlouisfed.org/docs/api/api_key.html
+        Alpha Vantage   Stocks, ETF proxies, extra FX pairs
+                        https://www.alphavantage.co/support/#api-key
+        CoinMarketCap   Cryptocurrency prices
+                        https://coinmarketcap.com/api/
+
+GETTING STARTED
+    Install-Module PSExchangeClock -Scope CurrentUser
+    Start-PSExchangeClock
+
+    Offline demo with synthetic data:
+
+        New-StockExchangeCountdownDashboard -UseFixtureData
+
+    Rewrite the cached exchange-hours file from the curated catalogue:
+
+        Get-StockExchangeData -ForceRefresh
+
+CONFIGURATION
+    User data lives in $env:APPDATA\PSExchangeClock:
+        user-preferences.json   Settings (created on first run)
+        stock-watchlists.json   Watchlist presets (symbols only)
+        historical-cache\       Cached daily history
+        *-supplement.json       Once-a-day Alpha Vantage supplement cache
+
+    API keys are stored by the backend chosen in Settings: Windows
+    Credential Manager (default), the SecretManagement module, or a
+    DPAPI-protected CliXml file. Keys are never written to the preferences
+    file.
+
+    Module data files (in the module's Data directory):
+        holidays.json             Exchange holiday overrides (ISO dates)
+        market-news-feeds.json    News feed catalogue
+        map-event-feeds.json      Natural-event feed catalogue
+        data-source-register.json Source terms and approved uses
+
+SEE ALSO
+    New-StockExchangeCountdownDashboard
+    Get-StockExchangeData
+    https://github.com/SWight-UK/PSExchangeClock
+    https://github.com/SWight-UK/PSExchangeClock/blob/main/docs/index.md

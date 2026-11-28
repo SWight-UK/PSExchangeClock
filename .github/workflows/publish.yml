@@ -1,0 +1,141 @@
+name: Publish to PowerShell Gallery
+
+on:
+    push:
+        tags:
+            - "v*"
+
+permissions:
+    contents: read
+
+concurrency:
+    group: publish-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    verify:
+        name: Verify release
+        runs-on: windows-latest
+        permissions:
+            contents: read
+        defaults:
+            run:
+                shell: pwsh -NoLogo -NoProfile -STA -Command ". '{0}'"
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+
+            - name: Check tag matches manifest version
+              run: |
+                  $manifest = Import-PowerShellDataFile -Path ./PSExchangeClock/PSExchangeClock.psd1
+                  $expected = "v$($manifest.ModuleVersion)"
+                  if ($manifest.PrivateData.PSData.Prerelease) {
+                      $expected += "-$($manifest.PrivateData.PSData.Prerelease)"
+                  }
+                  if ($env:GITHUB_REF_NAME -ne $expected) {
+                      throw "Tag '$env:GITHUB_REF_NAME' does not match manifest version '$expected'."
+                  }
+                  Write-Host "Tag $env:GITHUB_REF_NAME matches the manifest."
+
+            - name: Install pinned test tools
+              run: |
+                  Set-PSRepository PSGallery -InstallationPolicy Trusted
+                  Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+                  Install-Module Pester -RequiredVersion 6.2.0 -Force -Scope CurrentUser -SkipPublisherCheck
+                  Install-Module Microsoft.PowerShell.SecretManagement -RequiredVersion 1.1.2 -Force -Scope CurrentUser
+
+            - name: Run PSScriptAnalyzer (gate)
+              working-directory: ./PSExchangeClock
+              run: |
+                  $results = foreach ($path in 'Private', 'Public', 'PSExchangeClock.psm1', 'PSExchangeClock.psd1') {
+                      Invoke-ScriptAnalyzer -Path $path -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+                  }
+                  if ($results) {
+                      $results | Format-Table -AutoSize
+                      throw "PSScriptAnalyzer found $(@($results).Count) issue(s). Fix before publishing."
+                  }
+
+            - name: Run Pester tests (gate)
+              working-directory: ./PSExchangeClock
+              run: |
+                  Import-Module Pester -RequiredVersion 6.2.0
+                  $result = Invoke-Pester -Path Tests/Unit, Tests/Integration, Tests/UI -PassThru -Output Normal
+                  if ($result.FailedCount -gt 0 -or $result.Result -ne 'Passed') {
+                      throw "Pester: $($result.FailedCount) failed, $($result.PassedCount) passed. Fix before publishing."
+                  }
+
+    publish:
+        name: Publish Module
+        needs: verify
+        runs-on: windows-latest
+        # Holds PSGALLERY_API_KEY; requires maintainer approval and only accepts v* tags.
+        environment: release
+        permissions:
+            contents: write
+        defaults:
+            run:
+                shell: pwsh -NoLogo -NoProfile -Command ". '{0}'"
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+
+            - name: Stage runtime-only package
+              run: |
+                  $stage = Join-Path $env:RUNNER_TEMP 'PSExchangeClock'
+                  Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+                  New-Item -ItemType Directory -Path $stage | Out-Null
+                  foreach ($item in 'Data', 'en-US', 'Private', 'Public', 'Views', 'PSExchangeClock.psd1', 'PSExchangeClock.psm1') {
+                      Copy-Item -Path "./PSExchangeClock/$item" -Destination $stage -Recurse
+                  }
+                  Copy-Item -Path ./LICENSE -Destination $stage
+                  Get-ChildItem $stage -Recurse -File | Measure-Object Length -Sum |
+                      ForEach-Object { Write-Host "Staged $($_.Count) files, $([math]::Round($_.Sum / 1KB)) KB" }
+                  "STAGE_PATH=$stage" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+            - name: Validate staged module
+              run: |
+                  Test-ModuleManifest -Path "$env:STAGE_PATH/PSExchangeClock.psd1" | Out-Null
+                  Import-Module "$env:STAGE_PATH/PSExchangeClock.psd1" -Force
+                  $mod = Get-Module PSExchangeClock
+                  Write-Host "Loaded: $($mod.Name) v$($mod.Version)"
+                  if (-not $mod.ExportedFunctions.ContainsKey('New-StockExchangeCountdownDashboard')) {
+                      throw 'Staged module does not export New-StockExchangeCountdownDashboard.'
+                  }
+
+            - name: Publish to PowerShell Gallery
+              env:
+                  PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+              run: |
+                  if ([string]::IsNullOrWhiteSpace($env:PSGALLERY_API_KEY)) {
+                      throw 'PSGALLERY_API_KEY is not set in the release environment.'
+                  }
+                  $manifest = Import-PowerShellDataFile -Path "$env:STAGE_PATH/PSExchangeClock.psd1"
+                  $publishArgs = @{
+                      Path        = $env:STAGE_PATH
+                      NuGetApiKey = $env:PSGALLERY_API_KEY
+                      Verbose     = $true
+                  }
+                  # -AllowPrerelease is only valid when the manifest declares a Prerelease string.
+                  if ($manifest.PrivateData.PSData.Prerelease) {
+                      $publishArgs.AllowPrerelease = $true
+                  }
+                  Publish-Module @publishArgs
+
+            - name: Create GitHub Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  $version = $env:GITHUB_REF_NAME.TrimStart('v')
+                  $changelog = Get-Content ./CHANGELOG.md -Raw
+                  $pattern = '(?ms)^## \[' + [regex]::Escape($version) + '\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)'
+                  $notes = if ($changelog -match $pattern) { $Matches[1].Trim() } else { "See CHANGELOG.md for details." }
+                  $notes += "`n`nInstall: ``Install-Module PSExchangeClock -RequiredVersion $version -Scope CurrentUser``"
+                  $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+                  Set-Content -Path $notesFile -Value $notes -Encoding utf8
+                  $prereleaseArgs = if ($env:GITHUB_REF_NAME -match '-') { @('--prerelease') } else { @() }
+                  gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --title "PSExchangeClock $env:GITHUB_REF_NAME" --notes-file $notesFile @prereleaseArgs
+                  if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE." }
