@@ -1,7 +1,5 @@
 # PSExchangeClock
 
-[![PowerShell Gallery Version](https://img.shields.io/powershellgallery/v/PSExchangeClock)](https://www.powershellgallery.com/packages/PSExchangeClock)
-[![PowerShell Gallery Downloads](https://img.shields.io/powershellgallery/dt/PSExchangeClock)](https://www.powershellgallery.com/packages/PSExchangeClock)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Lint](https://github.com/SWight-UK/PSExchangeClock/actions/workflows/lint.yml/badge.svg)](https://github.com/SWight-UK/PSExchangeClock/actions/workflows/lint.yml)
 
