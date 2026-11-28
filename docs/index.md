@@ -7,8 +7,6 @@ title: PSExchangeClock
 
 **A WPF desktop dashboard for global stock exchange hours, free market data, financial news, delayed history and an infrastructure map, built entirely in PowerShell.**
 
-[![PowerShell Gallery Version](https://img.shields.io/powershellgallery/v/PSExchangeClock)](https://www.powershellgallery.com/packages/PSExchangeClock)
-[![PowerShell Gallery Downloads](https://img.shields.io/powershellgallery/dt/PSExchangeClock)](https://www.powershellgallery.com/packages/PSExchangeClock)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/SWight-UK/PSExchangeClock/blob/main/LICENSE)
 
 ![PSExchangeClock dashboard with the Earth at Night map, overlays, Market Data news and countdown cards](images/dashboard.png)
