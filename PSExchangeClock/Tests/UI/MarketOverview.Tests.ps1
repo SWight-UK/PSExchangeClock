@@ -75,6 +75,25 @@ Describe 'Market overview view' {
         $grid.SelectedItem.nextBoundaryDisplay | Should -Match 'Schedule uncertain \(holiday coverage unverified\)'
     }
 
+    It 'labels provisional early-close boundaries explicitly' {
+        $session = [pscustomobject]@{
+            exchangeId = 'XNYS'; name = 'New York Stock Exchange'; region = 'North America'
+            state = 'unknown'; localTime = [datetime]::Parse('2026-12-24T12:00:00')
+            timeZoneId = 'Eastern Standard Time'; sourceId = 'fixture-schedule'
+            nextBoundaryAtUtc = [DateTimeOffset]::Parse('2026-12-24T18:00:00Z')
+            nextBoundaryType = 'close'; holidayCoverageStatus = 'unverified'
+            earlyCloseCoverageStatus = 'unverified'; isEarlyClose = $true
+            closeAtUtc = [DateTimeOffset]::Parse('2026-12-24T18:00:00Z')
+        }
+        Set-MarketOverviewData -View $view -Sessions @($session)
+
+        $grid = $view.FindName('gridMarketOverview')
+        $grid.SelectedItem = @($grid.ItemsSource)[0]
+        $display = $grid.SelectedItem.nextBoundaryDisplay
+        $display | Should -Match '^Early close: 2026-12-24 13:00 local'
+        $display | Should -Match 'early-close time estimated'
+    }
+
     It 'surfaces unavailable and failed schedule status without presenting records as live' {
         Set-MarketOverviewData -View $view -Sessions @() -Activities @() `
             -FailureMessage 'Exchange schedule is unavailable.'

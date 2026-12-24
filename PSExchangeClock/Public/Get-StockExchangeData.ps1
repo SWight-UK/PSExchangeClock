@@ -27,7 +27,7 @@ function Get-StockExchangeData {
     # Rewrites the cache from the curated catalog
 .NOTES
     Author  : Steven Wight
-    Version : 1.2.0
+    Version : 1.3.0
     Project : https://github.com/SWight-UK/PSExchangeClock
 .LINK
     https://github.com/SWight-UK/PSExchangeClock

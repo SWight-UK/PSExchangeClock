@@ -85,10 +85,18 @@ function New-ExchangeSession {
         [string[]]$HolidayDates = @(),
 
         [Parameter()]
+        [System.Collections.IDictionary]$EarlyCloseOverrides = @{},
+
+        [Parameter()]
         [ValidateSet('verified', 'unverified')]
-        [string]$HolidayCoverageStatus = 'verified'
+        [string]$HolidayCoverageStatus = 'verified',
+
+        [Parameter()]
+        [ValidateSet('verified', 'unverified')]
+        [string]$EarlyCloseCoverageStatus = 'verified'
     )
 
     Get-ExchangeSessionState -Exchange $Exchange -AtUtc $AtUtc `
-        -HolidayDates $HolidayDates -HolidayCoverageStatus $HolidayCoverageStatus
+        -HolidayDates $HolidayDates -EarlyCloseOverrides $EarlyCloseOverrides `
+        -HolidayCoverageStatus $HolidayCoverageStatus -EarlyCloseCoverageStatus $EarlyCloseCoverageStatus
 }

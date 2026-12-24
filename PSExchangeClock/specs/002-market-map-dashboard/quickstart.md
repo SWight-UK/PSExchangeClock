@@ -3,11 +3,15 @@
 This guide validates the initial workflows without requiring live provider access,
 paid keys, or network calls in automated tests.
 
+This specification records the initial feature scope and source-policy decisions.
+For current release behavior and commands, use [Tests/README.md](../../Tests/README.md)
+and the root [README](../../../README.md); source eligibility may have changed.
+
 ## Prerequisites
 
 - Windows with PowerShell 7+ and WPF.
 - Pester 5.x installed.
-- The repository checked out at the project root.
+- The repository checked out, with commands run from its `PSExchangeClock` module directory.
 - No production credentials are needed for fixture-based validation.
 
 ## Run focused tests
@@ -24,7 +28,7 @@ market providers.
 
 ## Review the fixture dashboard
 
-From the project root, run:
+From the module directory, run:
 
 ```powershell
 Import-Module .\PSExchangeClock.psd1 -Force

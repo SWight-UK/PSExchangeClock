@@ -7,6 +7,8 @@ A WPF desktop dashboard for watching global stock exchange hours, free market da
 
 PSExchangeClock is an informational, hobby project maintained by one person. Market values are delayed or end-of-day data from free public sources. Don't use them for trading decisions.
 
+Maintained at [SWight-UK/PSExchangeClock](https://github.com/SWight-UK/PSExchangeClock). The Gallery package name remains **PSExchangeClock**; the publishing account determines Gallery ownership.
+
 ![PSExchangeClock dashboard: Earth at Night map with exchanges, submarine cables and volcanoes, the Market Data news panel, countdown cards and world clocks](docs/images/dashboard.png)
 
 ## Features
@@ -14,6 +16,7 @@ PSExchangeClock is an informational, hobby project maintained by one person. Mar
 ### Dashboard
 
 - **Countdown cards** for 20 major exchanges, colour-coded for open, closing soon, closed, pre-market and holiday. Lunch breaks are tracked for Tokyo, Shanghai and Hong Kong.
+- **Calendar exceptions**: provisional Christmas/New Year 2026/27 full-day holidays and date-specific early closes for five exchanges. Coverage is incomplete; confirm times with the exchange.
 - **World map** with clickable, clustered exchange markers.
   - Map styles: Earth at Night, Blue Marble, Vector Dark and Minimal.
   - Views: flat map or a rotating globe, both with zoom and pan.
@@ -40,7 +43,7 @@ PSExchangeClock is an informational, hobby project maintained by one person. Mar
 
 ### Built for low maintenance
 
-- Every external source is listed in a source-rights register (`Data/data-source-register.json`). A source is shown only when its terms are approved.
+- External provider sources use a source-rights register (`Data/data-source-register.json`). Listed holiday and early-close exceptions apply separately, with accuracy caveats rather than a rights gate.
 - Rate limits are respected, and each panel keeps its last good data.
 - Failures are shown in the panel rather than crashing the dashboard.
 - Exchange hours work offline.
@@ -65,7 +68,7 @@ New-StockExchangeCountdownDashboard
 ## Requirements
 
 - **PowerShell 7+** on Windows (WPF requires Windows)
-- **.NET Framework 4.5+** (for WPF assemblies)
+- Use a **PowerShell 7 STA process** for the WPF dashboard; no separate .NET Framework installation is required by the module.
 - **Internet connection** for news, market data and live map layers (exchange hours work offline)
 
 ### Optional free API keys
@@ -80,7 +83,7 @@ The dashboard works without keys. With no keys you still get exchange hours, the
 
 Enter keys in the **Settings** tab. Each key field has a **Get a free key** link next to it.
 
-Keys are stored in Windows Credential Manager by default. You can switch to SecretManagement or DPAPI-protected CliXml instead. Keys are never written to the preferences JSON.
+New keys are stored in Windows Credential Manager by default. You can switch to SecretManagement or DPAPI-protected CliXml instead. Legacy plaintext keys in preferences are removed only after secure migration succeeds; a failed migration preserves them for recovery and surfaces a warning.
 
 ## Installation
 
@@ -94,7 +97,10 @@ Install-Module PSExchangeClock -Scope CurrentUser
 
 ```powershell
 git clone https://github.com/SWight-UK/PSExchangeClock.git
-Import-Module .\PSExchangeClock\PSExchangeClock
+Set-Location .\PSExchangeClock
+pwsh -STA -NoProfile
+Import-Module .\PSExchangeClock\PSExchangeClock.psd1 -Force
+Start-PSExchangeClock
 ```
 
 ## Configuration
@@ -242,7 +248,7 @@ are still being audited; this is not a claim of full accessibility compliance.
 
 ### Holiday Overrides
 
-Edit the `holidays.json` file in the module's `Data` directory to add market holidays. Each exchange code maps to an array of ISO 8601 dates:
+Edit the `holidays.json` file in the module's `Data` directory to add full-day market holidays. Each exchange code maps to an array of ISO 8601 dates. The bundled 2026 Christmas/New Year dates are provisional and applied as informational reference data; confirm dates with the exchange before relying on them.
 
 ```json
 {
@@ -250,6 +256,20 @@ Edit the `holidays.json` file in the module's `Data` directory to add market hol
     "XLON": ["2026-01-01", "2026-04-03"]
 }
 ```
+
+### Early-close overrides
+
+Date-specific shortened sessions are stored separately in `Data/early-closes.json` as `date` and `closeTimeLocal` entries. The close time uses the exchange's local time zone; supplied UK GMT times are converted before storage. Full-day holiday entries take precedence over early closes. Configured provisional times are used by the countdown and market overview with an estimate label until verified.
+
+```json
+{
+    "XNYS": [
+        { "date": "2026-12-24", "closeTimeLocal": "13:00" }
+    ]
+}
+```
+
+The supplied exact times configure XNYS, XNAS, and XTSE at 13:00 local on 2026-12-24; XLON at 12:30 local on 2026-12-24 and 2026-12-31; and XPAR at 14:05 local on both dates. XHKG, XASX, and XSES were marked “Early” without exact times, so no close time is guessed for them; they continue to use regular hours, shown as estimates.
 
 ## Supported Exchanges
 
@@ -278,13 +298,14 @@ Edit the `holidays.json` file in the module's `Data` directory to add market hol
 
 ## Data sources and rights
 
-`PSExchangeClock/Data/data-source-register.json` is the single source of truth for every external source. It records each source's licence, attribution and quota policy, and whether it may be displayed.
+`PSExchangeClock/Data/data-source-register.json` records external provider licences, attribution, quota policies and approved uses. Holiday and early-close files are separate provisional reference calendars; their listed exceptions apply without a rights gate.
 
 The dashboard shows only approved sources. Sources still awaiting a terms review stay switched off; for example, BBC and CNBC feeds, CoinGecko and Twelve Data.
 
 | Data | Source |
 |------|--------|
 | Exchange hours | Curated catalogue shipped with the module (no network) |
+| Calendar exceptions | Provisional dates and exact early-close times supplied by the project user; incomplete 2026/27 coverage |
 | Financial news | EIA, ECB, Federal Reserve, SEC, NIST, NASA, U.S. Census, Bank of England, BEA, NPR, DW and PBS NewsHour RSS feeds (`market-news-feeds.json`) |
 | FX rates and FX history | [European Central Bank](https://data.ecb.europa.eu/), plus [Alpha Vantage](https://www.alphavantage.co/) for AED, SAR and TWD |
 | Indices, commodities and their history | [FRED](https://fred.stlouisfed.org/) |
@@ -301,7 +322,7 @@ The dashboard shows only approved sources. Sources still awaiting a terms review
 
 ## Exchange data
 
-Trading hours come from a curated catalogue shipped with the module, with no network request. The hours are regular weekday sessions and don't include holidays, half days or auctions; use `holidays.json` for closures.
+Trading hours come from a curated catalogue shipped with the module, with no network request. Regular weekday hours are adjusted by `holidays.json` for full-day closures and `early-closes.json` for configured shortened sessions. These files do not provide complete annual calendars or model auctions and extended sessions.
 
 To rewrite the local cache from the catalogue:
 
@@ -309,11 +330,13 @@ To rewrite the local cache from the catalogue:
 Get-StockExchangeData -ForceRefresh
 ```
 
-To start the dashboard with offline fixture data (useful for demos and testing):
+To start the dashboard with synthetic market, news and history data (useful for demos and testing):
 
 ```powershell
 New-StockExchangeCountdownDashboard -UseFixtureData
 ```
+
+Map feeds and imagery still follow normal source checks and may access the network in fixture mode.
 
 ## Help
 
@@ -329,8 +352,19 @@ This is a side project with one maintainer. Issues and small, focused pull reque
 Run the tests from the module folder with Pester 5:
 
 ```powershell
-Invoke-Pester -Path Tests\Unit,Tests\Integration,Tests\UI
+pwsh -STA -NoProfile
+.\Tests\Invoke-Tests.ps1 -Path @('.\Tests\Unit', '.\Tests\Integration', '.\Tests\UI')
 ```
+
+See [the testing guide](PSExchangeClock/Tests/README.md) for fixture and manual checks.
+
+## Publishing 1.3.0
+
+The package name remains `PSExchangeClock`. Publish using an API key issued to the intended **SWight-UK PowerShell Gallery account**; GitHub ownership and the manifest Author field do not transfer Gallery ownership. Confirm that account can publish the package name and that version 1.3.0 is unused before tagging.
+
+Before release, run the Pester fixtures in a Windows STA process, PSScriptAnalyzer with the module's settings, `Test-ModuleManifest`, and a manual dashboard smoke test. Use synthetic fixtures for automated checks, not production keys. Current calendar tests cover before/at/after shortened closes, holiday precedence, provisional labels and local-time conversion.
+
+The tag-triggered [publish workflow](.github/workflows/publish.yml) requires a tag matching the manifest (`v1.3.0`), passing lint/tests, and approval of the `release` environment with its `PSGALLERY_API_KEY` secret. It stages only runtime files, validates/imports that package, publishes it, and creates GitHub release notes from [CHANGELOG.md](CHANGELOG.md). Configure the environment protection and secret in the SWight-UK repository before pushing a release tag. Keep API keys out of commands, documentation and source control.
 
 ## License
 

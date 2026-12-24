@@ -17,6 +17,9 @@ LONG DESCRIPTION
     The data is informational: delayed or reference values, not investment
     advice and not suitable for trading decisions.
 
+    The project repository is SWight-UK/PSExchangeClock. The PowerShell Gallery
+    package name remains PSExchangeClock.
+
 DASHBOARD TABS
     Dashboard
         Countdown cards with colour-coded status for 20 exchanges, lunch breaks
@@ -79,7 +82,7 @@ MARKET DATA PANEL
     partial, or unavailable status when a source is rate-limited or offline.
 
 DATA SOURCES AND RIGHTS
-    Every source is listed in the module's Data\data-source-register.json
+    External provider sources are listed in Data\data-source-register.json
     with its terms, quota notes, and approved uses. A source is only shown
     once it has been reviewed for display. Sources that are not approved
     (for example Twelve Data's free tier, or the BBC and CNBC feeds) stay
@@ -89,8 +92,22 @@ DATA SOURCES AND RIGHTS
     Stocks, ETF proxies, and extra FX pairs. Supplements are fetched at most
     once per UTC day and stop at the first quota notice.
 
+CALENDAR EXCEPTIONS
+    Full-day holiday dates in Data\holidays.json and date-specific early closes
+    in Data\early-closes.json apply without a source-rights approval gate.
+    Early-close entries contain date (YYYY-MM-DD) and closeTimeLocal (HH:mm),
+    in the exchange's local time zone. Full-day holidays take precedence.
+
+    Version 1.3.0 includes provisional Christmas/New Year 2026/27 dates.
+    Exact early-close times are configured for XNYS, XNAS, XLON, XPAR and XTSE.
+    XHKG, XASX and XSES have no early-close override because exact times were
+    not supplied. Unconfigured dates use regular hours with accuracy caveats.
+    Confirm schedules with the exchange; coverage is not a complete annual
+    calendar and does not model auctions, derivatives or extended sessions.
+
 REQUIREMENTS
     PowerShell 7+ on Windows (WPF requires Windows).
+    Launch the dashboard in an STA process, for example pwsh -STA -NoProfile.
     Internet access for market data, news, and live overlays. Exchange hours
     and bundled overlays work offline.
 
@@ -106,9 +123,12 @@ GETTING STARTED
     Install-Module PSExchangeClock -Scope CurrentUser
     Start-PSExchangeClock
 
-    Offline demo with synthetic data:
+    Demo with synthetic market, news and history data:
 
         New-StockExchangeCountdownDashboard -UseFixtureData
+
+    Map feeds and imagery still follow normal source checks and may access
+    the network in fixture mode.
 
     Rewrite the cached exchange-hours file from the curated catalogue:
 
@@ -123,11 +143,13 @@ CONFIGURATION
 
     API keys are stored by the backend chosen in Settings: Windows
     Credential Manager (default), the SecretManagement module, or a
-    DPAPI-protected CliXml file. Keys are never written to the preferences
-    file.
+    DPAPI-protected CliXml file. New keys are not written to preferences.
+    Legacy plaintext keys are removed only after secure migration succeeds;
+    failed migration preserves them for recovery and reports a warning.
 
     Module data files (in the module's Data directory):
         holidays.json             Exchange holiday overrides (ISO dates)
+        early-closes.json         Date-specific exchange-local close times
         market-news-feeds.json    News feed catalogue
         map-event-feeds.json      Natural-event feed catalogue
         data-source-register.json Source terms and approved uses

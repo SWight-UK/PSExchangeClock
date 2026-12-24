@@ -35,6 +35,77 @@ function ConvertTo-ExchangeUtcBoundary {
     [DateTimeOffset]::new([TimeZoneInfo]::ConvertTimeToUtc($unspecified, $TimeZone))
 }
 
+function Get-EarlyCloseOverridesForExchange {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [System.Collections.IDictionary]$EarlyCloseCalendar,
+
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string]$ExchangeId,
+
+        [Parameter(Mandatory)]
+        [string]$OpenTimeLocal,
+
+        [Parameter(Mandatory)]
+        [string]$CloseTimeLocal
+    )
+
+    $overrides = @{}
+    if (-not $EarlyCloseCalendar.Contains($ExchangeId)) {
+        return $overrides
+    }
+
+    $records = $EarlyCloseCalendar[$ExchangeId]
+    if ($null -eq $records -or $records -is [string] -or
+        $records -isnot [System.Collections.IEnumerable]) {
+        throw "Early-close entries for '$ExchangeId' must be an array."
+    }
+
+    $openMinutes = ConvertTo-ExchangeLocalMinutes -Time $OpenTimeLocal
+    $regularCloseMinutes = ConvertTo-ExchangeLocalMinutes -Time $CloseTimeLocal
+    if ($regularCloseMinutes -le $openMinutes) {
+        throw "Early-close entries for '$ExchangeId' require a same-day regular session."
+    }
+
+    foreach ($record in $records) {
+        if ($record -isnot [System.Collections.IDictionary] -or
+            -not $record.Contains('date') -or -not $record.Contains('closeTimeLocal')) {
+            throw "Each early-close entry for '$ExchangeId' must have date and closeTimeLocal fields."
+        }
+
+        $dateText = [string]$record['date']
+        try {
+            $parsedDate = [datetime]::ParseExact(
+                $dateText,
+                'yyyy-MM-dd',
+                [System.Globalization.CultureInfo]::InvariantCulture,
+                [System.Globalization.DateTimeStyles]::None
+            )
+        }
+        catch {
+            throw "Early-close date '$dateText' for '$ExchangeId' must use yyyy-MM-dd format."
+        }
+        if ($parsedDate.ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture) -ne $dateText) {
+            throw "Early-close date '$dateText' for '$ExchangeId' must use yyyy-MM-dd format."
+        }
+
+        $closeTimeLocal = [string]$record['closeTimeLocal']
+        $closeMinutes = ConvertTo-ExchangeLocalMinutes -Time $closeTimeLocal
+        if ($closeMinutes -le $openMinutes -or $closeMinutes -ge $regularCloseMinutes) {
+            throw "Early close '$closeTimeLocal' for '$ExchangeId' on '$dateText' must be after open and before the regular close."
+        }
+        if ($overrides.ContainsKey($dateText)) {
+            throw "Duplicate early-close entry for '$ExchangeId' on '$dateText'."
+        }
+
+        $overrides[$dateText] = $closeTimeLocal
+    }
+
+    $overrides
+}
+
 function Get-ExchangeSessionState {
     [CmdletBinding()]
     param(
@@ -48,8 +119,15 @@ function Get-ExchangeSessionState {
         [string[]]$HolidayDates = @(),
 
         [Parameter()]
+        [System.Collections.IDictionary]$EarlyCloseOverrides = @{},
+
+        [Parameter()]
         [ValidateSet('verified', 'unverified')]
-        [string]$HolidayCoverageStatus = 'verified'
+        [string]$HolidayCoverageStatus = 'verified',
+
+        [Parameter()]
+        [ValidateSet('verified', 'unverified')]
+        [string]$EarlyCloseCoverageStatus = 'verified'
     )
 
     foreach ($requiredProperty in @('exchangeId', 'name', 'region', 'timeZoneId', 'sourceId', 'openTimeLocal', 'closeTimeLocal')) {
@@ -61,8 +139,9 @@ function Get-ExchangeSessionState {
     $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById([string]$Exchange.timeZoneId)
     $localNow = [System.TimeZoneInfo]::ConvertTime($AtUtc.ToUniversalTime(), $timeZone)
     $openMinutes = ConvertTo-ExchangeLocalMinutes -Time $Exchange.openTimeLocal
-    $closeMinutes = ConvertTo-ExchangeLocalMinutes -Time $Exchange.closeTimeLocal
-    $isOvernight = $closeMinutes -lt $openMinutes
+    $regularCloseMinutes = ConvertTo-ExchangeLocalMinutes -Time $Exchange.closeTimeLocal
+    $closeMinutes = $regularCloseMinutes
+    $isOvernight = $regularCloseMinutes -lt $openMinutes
     $localMinutes = ($localNow.Hour * 60) + $localNow.Minute
     $sessionDate = $localNow.Date
 
@@ -71,6 +150,19 @@ function Get-ExchangeSessionState {
     }
 
     $sessionDateText = $sessionDate.ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+    $effectiveCloseTimeLocal = [string]$Exchange.closeTimeLocal
+    $isEarlyClose = $false
+    if ($HolidayDates -notcontains $sessionDateText -and
+        $null -ne $EarlyCloseOverrides -and
+        $EarlyCloseOverrides.Contains($sessionDateText)) {
+        $effectiveCloseTimeLocal = [string]$EarlyCloseOverrides[$sessionDateText]
+        $closeMinutes = ConvertTo-ExchangeLocalMinutes -Time $effectiveCloseTimeLocal
+        if ($isOvernight -or $closeMinutes -le $openMinutes -or $closeMinutes -ge $regularCloseMinutes) {
+            throw "Early close '$effectiveCloseTimeLocal' for '$($Exchange.exchangeId)' on '$sessionDateText' must be after open and before the regular close."
+        }
+        $isEarlyClose = $true
+    }
+
     $state = 'closed'
     $openAtUtc = $null
     $closeAtUtc = $null
@@ -173,6 +265,9 @@ function Get-ExchangeSessionState {
         state = $state
         scheduledState = $scheduledState
         holidayCoverageStatus = $HolidayCoverageStatus
+        earlyCloseCoverageStatus = $EarlyCloseCoverageStatus
+        isEarlyClose = $isEarlyClose
+        closeTimeLocal = $effectiveCloseTimeLocal
         localTime = $localNow.DateTime
         timeZoneId = $timeZone.Id
         openAtUtc = $openAtUtc
@@ -200,7 +295,11 @@ function Get-ExchangeSessionCatalog {
 
         [Parameter()]
         [ValidateSet('verified', 'unverified')]
-        [string]$HolidayCoverageStatus = 'unverified'
+        [string]$HolidayCoverageStatus = 'unverified',
+
+        [Parameter()]
+        [ValidateSet('verified', 'unverified')]
+        [string]$EarlyCloseCoverageStatus = 'unverified'
     )
 
     foreach ($path in @($ExchangeDataPath, $HolidayDataPath)) {
@@ -219,6 +318,24 @@ function Get-ExchangeSessionCatalog {
         ConvertFrom-Json -AsHashtable -ErrorAction Stop
     if ($holidayCatalog -isnot [System.Collections.IDictionary]) {
         throw 'Holiday reference data must be an object keyed by exchange ID.'
+    }
+
+    $earlyCloseDataPath = Join-Path (Split-Path $HolidayDataPath -Parent) 'early-closes.json'
+    if (-not (Test-Path -LiteralPath $earlyCloseDataPath -PathType Leaf)) {
+        throw "Required early-close reference data is missing: $earlyCloseDataPath"
+    }
+    $earlyCloseCatalog = Get-Content -LiteralPath $earlyCloseDataPath -Raw -ErrorAction Stop |
+        ConvertFrom-Json -AsHashtable -ErrorAction Stop
+    if ($earlyCloseCatalog -isnot [System.Collections.IDictionary]) {
+        throw 'Early-close reference data must be an object keyed by exchange ID.'
+    }
+
+    $knownExchangeIds = @($exchangeCatalog.Exchanges | ForEach-Object { [string]$_.Code })
+    foreach ($earlyCloseExchangeId in $earlyCloseCatalog.Keys) {
+        if ($earlyCloseExchangeId -notin @('_metadata', '_comment') -and
+            $earlyCloseExchangeId -notin $knownExchangeIds) {
+            throw "Early-close reference data contains unknown exchange ID '$earlyCloseExchangeId'."
+        }
     }
 
     $regionsByCountry = @{
@@ -259,15 +376,19 @@ function Get-ExchangeSessionCatalog {
             -TimeZoneId $entry.TimeZoneId -SourceId 'exchange-data-catalog' `
             -OpenTimeLocal $entry.OpenTimeLocal -CloseTimeLocal $entry.CloseTimeLocal `
             -BreakStartLocal $entry.LunchBreakStart -BreakEndLocal $entry.LunchBreakEnd
-        $holidayDates = if ($HolidayCoverageStatus -eq 'verified' -and
-            $holidayCatalog.ContainsKey([string]$entry.Code)) {
+        $holidayDates = if ($holidayCatalog.ContainsKey([string]$entry.Code)) {
             @($holidayCatalog[[string]$entry.Code])
         }
         else {
             @()
         }
+        $earlyCloseOverrides = Get-EarlyCloseOverridesForExchange `
+            -EarlyCloseCalendar $earlyCloseCatalog -ExchangeId ([string]$entry.Code) `
+            -OpenTimeLocal ([string]$entry.OpenTimeLocal) -CloseTimeLocal ([string]$entry.CloseTimeLocal)
         $session = New-ExchangeSession -Exchange $exchange -AtUtc $AtUtc `
-            -HolidayDates $holidayDates -HolidayCoverageStatus $HolidayCoverageStatus
+            -HolidayDates $holidayDates -EarlyCloseOverrides $earlyCloseOverrides `
+            -HolidayCoverageStatus $HolidayCoverageStatus `
+            -EarlyCloseCoverageStatus $EarlyCloseCoverageStatus
 
         [pscustomobject][ordered]@{
             exchangeId = $session.exchangeId
@@ -281,6 +402,9 @@ function Get-ExchangeSessionCatalog {
             state = $session.state
             scheduledState = $session.scheduledState
             holidayCoverageStatus = $session.holidayCoverageStatus
+            earlyCloseCoverageStatus = $session.earlyCloseCoverageStatus
+            isEarlyClose = $session.isEarlyClose
+            closeTimeLocal = $session.closeTimeLocal
             sessionDate = $session.sessionDate
             localTime = $session.localTime
             openAtUtc = $session.openAtUtc

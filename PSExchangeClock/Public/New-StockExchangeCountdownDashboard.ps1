@@ -36,11 +36,15 @@ function New-StockExchangeCountdownDashboard {
     - Commodities: 10 FRED energy and agricultural series.
     - Stocks: Alpha Vantage quotes for your own watchlists and presets.
 
-    Every source is listed in Data\data-source-register.json and is shown only
-    once its terms have been reviewed. Panels with missing keys, rate limits, or
+    External provider sources are listed in Data\data-source-register.json and shown only
+    once their terms have been reviewed. Panels with missing keys, rate limits, or
     failed requests show cached values and a clear status instead of failing.
     Alpha Vantage supplements are fetched at most once per UTC day to protect the
     free 25-requests-per-day allowance shared with the Stocks tab.
+
+    Listed full-day holidays and date-specific early closes apply as provisional
+    calendar exceptions without source-rights approval. Confirm schedules with
+    the exchange; the bundled dates are not a complete annual calendar.
 
     Optional free API keys, entered in Settings:
     - FRED: indices, commodities, and FRED history
@@ -52,8 +56,9 @@ function New-StockExchangeCountdownDashboard {
     See about_PSExchangeClock for configuration files and data locations.
 .PARAMETER UseFixtureData
     Starts an offline demo that uses synthetic market, news, and history data.
-    No network requests are made and refresh actions stay disabled, which makes it
-    useful for screenshots, demos, and testing the layout.
+    Fixture market, news, and history refresh actions stay disabled. Map feeds and
+    imagery remain subject to their normal source checks and may use the network.
+    Useful for screenshots, demos, and testing the layout.
 .EXAMPLE
     Start-PSExchangeClock
 
@@ -73,7 +78,7 @@ function New-StockExchangeCountdownDashboard {
     None. The command blocks until the dashboard window is closed.
 .NOTES
     Author  : Steven Wight
-    Version : 1.2.0
+    Version : 1.3.0
     Requires PowerShell 7+ on Windows (WPF).
     Market data is delayed or reference data for information only; it is not
     investment advice and is not suitable for trading decisions.
@@ -104,6 +109,7 @@ function New-StockExchangeCountdownDashboard {
     $script:useFixtureData = $UseFixtureData.IsPresent
 
     $holidaysPath = Join-Path $dataDir 'holidays.json'
+    $earlyClosesPath = Join-Path $dataDir 'early-closes.json'
     $detailsPath = Join-Path $dataDir 'exchange-details.json'
     $sourceRegisterPath = Join-Path $dataDir 'data-source-register.json'
     $script:sourceRightsRegister = Import-SourceRightsRegister -Path $sourceRegisterPath
@@ -154,21 +160,21 @@ function New-StockExchangeCountdownDashboard {
         $allExchanges = @()
     }
 
-    # Holidays are applied only when their coverage and source rights are verified;
-    # otherwise statuses are labelled as estimates from regular hours.
+    # Apply listed calendar exceptions as provisional reference data; qualify uncertain schedules as estimates.
     $script:scheduleDisplayDecision = Get-SourcePolicyDecision -Sources $script:sourceRightsRegister.sources `
         -SourceId 'exchange-data-catalog' -Use display
     $script:holidayCoverageVerified = $false
+    $script:earlyCloseCoverageVerified = $false
+    $script:earlyCloseOverridesByExchange = @{}
     $holidays = @{}
     if (Test-Path $holidaysPath) {
         try {
             $holidayJson = Get-Content $holidaysPath -Raw | ConvertFrom-Json
-            $script:holidayCoverageVerified = (Get-HolidayCoverageStatus `
-                    -HolidayMetadata $holidayJson.PSObject.Properties['_metadata'].Value `
-                    -Sources $script:sourceRightsRegister.sources) -eq 'verified'
-            if ($script:holidayCoverageVerified) {
-                foreach ($prop in $holidayJson.PSObject.Properties) {
-                    if ($prop.Name -ne '_metadata') { $holidays[$prop.Name] = @($prop.Value) }
+            $script:holidayCoverageVerified = (Get-CalendarCoverageStatus `
+                    -CalendarMetadata $holidayJson.PSObject.Properties['_metadata'].Value) -eq 'verified'
+            foreach ($prop in $holidayJson.PSObject.Properties) {
+                if ($prop.Name -notin @('_metadata', '_comment')) {
+                    $holidays[$prop.Name] = @($prop.Value)
                 }
             }
         }
@@ -176,14 +182,45 @@ function New-StockExchangeCountdownDashboard {
             Write-Warning "Failed to load holidays.json: $($_.Exception.Message)"
         }
     }
+    if (Test-Path $earlyClosesPath) {
+        try {
+            $earlyCloseJson = Get-Content $earlyClosesPath -Raw | ConvertFrom-Json -AsHashtable
+            if ($earlyCloseJson -isnot [System.Collections.IDictionary]) {
+                throw 'Early-close reference data must be an object keyed by exchange ID.'
+            }
+            $script:earlyCloseCoverageVerified = (Get-CalendarCoverageStatus `
+                    -CalendarMetadata $earlyCloseJson['_metadata']) -eq 'verified'
+            $exchangeCodes = @($allExchanges | ForEach-Object { [string]$_.Code })
+            foreach ($earlyCloseExchangeId in $earlyCloseJson.Keys) {
+                if ($earlyCloseExchangeId -notin @('_metadata', '_comment') -and
+                    $earlyCloseExchangeId -notin $exchangeCodes) {
+                    throw "Early-close reference data contains unknown exchange ID '$earlyCloseExchangeId'."
+                }
+            }
+            foreach ($exchange in $allExchanges) {
+                $exchangeEarlyCloseOverrides = Get-EarlyCloseOverridesForExchange `
+                    -EarlyCloseCalendar $earlyCloseJson -ExchangeId ([string]$exchange.Code) `
+                    -OpenTimeLocal ([string]$exchange.OpenTimeLocal) `
+                    -CloseTimeLocal ([string]$exchange.CloseTimeLocal)
+                $script:earlyCloseOverridesByExchange[[string]$exchange.Code] = $exchangeEarlyCloseOverrides
+            }
+        }
+        catch {
+            Write-Warning "Failed to load early-closes.json: $($_.Exception.Message)"
+            $script:earlyCloseOverridesByExchange = @{}
+        }
+    }
+    else {
+        Write-Warning "Required early-close reference data is missing: $earlyClosesPath"
+    }
     $script:scheduleNote = if (-not $script:scheduleDisplayDecision.allowed) {
         "Exchange schedules unavailable: source is not approved for display ($($script:scheduleDisplayDecision.reason))."
     }
-    elseif ($script:holidayCoverageVerified) {
+    elseif ($script:holidayCoverageVerified -and $script:earlyCloseCoverageVerified) {
         "Schedules: $($script:scheduleDisplayDecision.attribution)"
     }
     else {
-        'Status from regular hours (est.): holidays, half days, and auctions are not verified. Check the exchange website before relying on a time.'
+        'Status from regular hours (est.): holidays, early closes, half days, and auctions may be incomplete. Check the exchange website before relying on a time.'
     }
 
     # Load exchange details
@@ -294,14 +331,26 @@ function New-StockExchangeCountdownDashboard {
 
         # Holiday check
         $todayStr = $localNow.ToString('yyyy-MM-dd')
-        if ($script:holidayCoverageVerified -and $holidays.ContainsKey($Exchange.Code) -and
-            $holidays[$Exchange.Code] -contains $todayStr) {
-            return @{ Status = 'Holiday'; Text = 'Holiday - Closed'; TimeRemaining = $null; CountdownTarget = $null; IsEstimate = $false }
+        if ($holidays.ContainsKey($Exchange.Code) -and $holidays[$Exchange.Code] -contains $todayStr) {
+            $holidaySuffix = if ($isEstimate) { ' (est.)' } else { '' }
+            return @{ Status = 'Holiday'; Text = "Holiday - Closed$holidaySuffix"; TimeRemaining = $null; CountdownTarget = $null; IsEstimate = $isEstimate }
+        }
+
+        $earlyCloseTimeLocal = $null
+        $exchangeEarlyCloses = $script:earlyCloseOverridesByExchange[[string]$Exchange.Code]
+        if ($null -ne $exchangeEarlyCloses -and $exchangeEarlyCloses.Contains($todayStr)) {
+            $earlyCloseTimeLocal = [string]$exchangeEarlyCloses[$todayStr]
+        }
+        $isEarlyClose = $null -ne $earlyCloseTimeLocal
+        if ($isEarlyClose) {
+            $isEstimate = $isEstimate -or -not $script:earlyCloseCoverageVerified
+            $suffix = if ($isEstimate) { ' (early close, est.)' } else { ' (early close)' }
         }
 
         # Parse times
         $openParts = $Exchange.OpenTimeLocal -split ':'
-        $closeParts = $Exchange.CloseTimeLocal -split ':'
+        $effectiveCloseTimeLocal = if ($isEarlyClose) { $earlyCloseTimeLocal } else { $Exchange.CloseTimeLocal }
+        $closeParts = $effectiveCloseTimeLocal -split ':'
         $openTime = $localNow.Date.AddHours([int]$openParts[0]).AddMinutes([int]$openParts[1])
         $closeTime = $localNow.Date.AddHours([int]$closeParts[0]).AddMinutes([int]$closeParts[1])
 

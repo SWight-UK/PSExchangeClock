@@ -114,7 +114,7 @@ Describe 'Dashboard exchange schedule rights' {
                 }, $true)
             . ([scriptblock]::Create($definition.Extent.Text))
         }
-        function Get-ExchangeLocalTime { param($Exchange) [datetime]'2026-03-09T12:00:00' }
+        function Get-ExchangeLocalTime { param($Exchange) $script:fixtureLocalTime }
         $script:fixtureExchange = [pscustomobject]@{
             Code = 'XNYS'; TimeZoneId = 'UTC'; OpenTimeLocal = '09:00'; CloseTimeLocal = '12:20'
             LunchBreakStart = $null; LunchBreakEnd = $null
@@ -125,6 +125,9 @@ Describe 'Dashboard exchange schedule rights' {
         $holidays = @{ XNYS = @('2026-03-09') }
         $script:scheduleDisplayDecision = [pscustomobject]@{ allowed = $true; reason = $null }
         $script:holidayCoverageVerified = $false
+        $script:earlyCloseCoverageVerified = $false
+        $script:earlyCloseOverridesByExchange = @{}
+        $script:fixtureLocalTime = [datetime]'2026-03-09T12:00:00'
     }
 
     It 'shows schedule unavailable instead of a countdown when schedule display is not approved' {
@@ -136,15 +139,15 @@ Describe 'Dashboard exchange schedule rights' {
         $status.TimeRemaining | Should -BeNullOrEmpty
     }
 
-    It 'ignores unverified holiday dates and labels regular-hours status as an estimate' {
+    It 'applies provisional holiday dates and labels them as estimates' {
         $status = Get-ExchangeStatus -Exchange $script:fixtureExchange
 
-        $status.Status | Should -Be 'ClosingSoon'
-        $status.Text | Should -Match '\(est\.\)$'
+        $status.Status | Should -Be 'Holiday'
+        $status.Text | Should -Be 'Holiday - Closed (est.)'
         $status.IsEstimate | Should -BeTrue
     }
 
-    It 'applies holiday dates only when holiday coverage is verified' {
+    It 'labels verified holiday dates without an estimate qualifier' {
         $script:holidayCoverageVerified = $true
 
         $status = Get-ExchangeStatus -Exchange $script:fixtureExchange
@@ -153,7 +156,28 @@ Describe 'Dashboard exchange schedule rights' {
         $status.IsEstimate | Should -BeFalse
     }
 
+    It 'counts down to and closes at a provisional local early-close time' {
+        $holidays = @{}
+        $script:fixtureLocalTime = [datetime]'2026-03-09T10:30:00'
+        $script:earlyCloseOverridesByExchange = @{
+            XNYS = @{ '2026-03-09' = '11:00' }
+        }
+
+        $beforeClose = Get-ExchangeStatus -Exchange $script:fixtureExchange
+        $script:fixtureLocalTime = [datetime]'2026-03-09T11:00:00'
+        $atClose = Get-ExchangeStatus -Exchange $script:fixtureExchange
+
+        $beforeClose.Status | Should -Be 'ClosingSoon'
+        $beforeClose.TimeRemaining | Should -Be ([timespan]::FromMinutes(30))
+        $beforeClose.Text | Should -Be 'Closes in 00:30:00 (early close, est.)'
+        $beforeClose.IsEstimate | Should -BeTrue
+        $atClose.Status | Should -Be 'Closed'
+        $atClose.Text | Should -Be 'Closed (early close, est.)'
+    }
+
     It 'qualifies close notifications that rely on unverified holiday coverage' {
+        $holidays = @{}
+        $script:earlyCloseOverridesByExchange = @{}
         $script:sent = @()
         function Send-Notification { param($Title, $Message) $script:sent += $Message }
         $chkNotify30 = [pscustomobject]@{ IsChecked = $true }

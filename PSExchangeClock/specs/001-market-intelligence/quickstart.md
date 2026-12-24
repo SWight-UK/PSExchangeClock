@@ -1,8 +1,8 @@
 # Quickstart: Feature Validation
 
-This guide describes validation scenarios for implementation. The repository currently
-has no application test files; the test suite and `Tests/` paths below are deliverables
-for the Phase 0 reliability foundation.
+This historical specification describes planned validation scenarios, including
+features not shipped in the current release. For current release checks, use
+[Tests/README.md](../../Tests/README.md) and the root [README](../../../README.md).
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ for the Phase 0 reliability foundation.
 
 ## Run the Test Layers
 
-From the repository root:
+From the module root (`PSExchangeClock` inside the repository):
 
 ```powershell
 pwsh -NoLogo -NoProfile -Command "Import-Module .\PSExchangeClock.psd1 -Force; Invoke-Pester .\Tests\Unit -Output Detailed"
@@ -24,7 +24,7 @@ pwsh -NoLogo -NoProfile -Command "Import-Module .\PSExchangeClock.psd1 -Force; I
 pwsh -STA -NoLogo -NoProfile -Command "Import-Module .\PSExchangeClock.psd1 -Force; Invoke-Pester .\Tests\UI -Output Detailed"
 ```
 
-The test paths are created during implementation. Unit tests use fixed clocks and
+Unit tests use fixed clocks and
 provider fixtures; integration tests use temporary local storage and mocked HTTP; UI
 tests are Windows/STA-only. No ordinary test run should contact a live provider.
 
