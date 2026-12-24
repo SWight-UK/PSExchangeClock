@@ -4,6 +4,13 @@ The test suite targets Windows and PowerShell 7+. Install Pester 5.x before
 running it; `Invoke-Tests.ps1` selects the newest installed Pester 5 release and
 rejects other major versions.
 
+CI pins Pester 5.7.1. To match it locally:
+
+```powershell
+Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser
+Import-Module Pester -RequiredVersion 5.7.1 -Force
+```
+
 ## Running tests
 
 Run all discovered tests from the module root in STA. This includes the real
@@ -106,6 +113,29 @@ Fixture mode is visibly labeled in the market panel, news, and stock quotes.
 These example values are synthetic, are not live financial information, and
 must not be used for trading or historical analysis. Map/provider feeds remain
 subject to the normal rights checks.
+
+## Holiday and early-close release checks
+
+From the module root in a Windows STA shell, run:
+
+```powershell
+.\Tests\Invoke-Tests.ps1 -Path @(
+    '.\Tests\Unit\ExchangeSession.Tests.ps1'
+    '.\Tests\UI\DashboardSourceResilience.Tests.ps1'
+    '.\Tests\UI\MarketOverview.Tests.ps1'
+)
+```
+
+Tests inject fixed times rather than changing the Windows clock. They cover
+before/at/after an early close, regular-day behavior, full-day holiday precedence,
+local-to-UTC boundaries, estimate labels, and omission of entries without exact
+times. Listed provisional calendar exceptions apply without source-rights
+approval; other provider checks remain unchanged.
+
+For a manual check on December 24, compare XLON's 12:30 local, XPAR's 14:05
+Paris (13:05 GMT), and XNYS/XNAS/XTSE's 13:00 Eastern (18:00 GMT) across the
+countdown and Market Overview. On December 31, XLON and XPAR use the same
+configured early closes. The supplied dates are not a complete annual calendar.
 
 ## Market-map and source-rights fixtures
 

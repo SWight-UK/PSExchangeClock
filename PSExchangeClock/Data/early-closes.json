@@ -1,0 +1,25 @@
+{
+    "_comment": "Provisional date-specific early close times in each exchange's local time zone. Confirm with the exchange before relying on them.",
+    "_metadata": {
+        "sourceId": "exchange-early-closes",
+        "coverageStatus": "unverified",
+        "coverage": "2026 Christmas Eve and New Year's Eve times supplied by the project user; date accuracy is not independently confirmed."
+    },
+    "XNYS": [
+        { "date": "2026-12-24", "closeTimeLocal": "13:00" }
+    ],
+    "XNAS": [
+        { "date": "2026-12-24", "closeTimeLocal": "13:00" }
+    ],
+    "XLON": [
+        { "date": "2026-12-24", "closeTimeLocal": "12:30" },
+        { "date": "2026-12-31", "closeTimeLocal": "12:30" }
+    ],
+    "XPAR": [
+        { "date": "2026-12-24", "closeTimeLocal": "14:05" },
+        { "date": "2026-12-31", "closeTimeLocal": "14:05" }
+    ],
+    "XTSE": [
+        { "date": "2026-12-24", "closeTimeLocal": "13:00" }
+    ]
+}

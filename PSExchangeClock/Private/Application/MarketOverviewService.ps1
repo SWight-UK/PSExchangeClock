@@ -1,30 +1,17 @@
-function Get-HolidayCoverageStatus {
+function Get-CalendarCoverageStatus {
     [CmdletBinding()]
     param(
         [AllowNull()]
-        [object]$HolidayMetadata,
-
-        [Parameter(Mandatory)]
-        [AllowEmptyCollection()]
-        [object[]]$Sources
+        [object]$CalendarMetadata
     )
 
-    if ($HolidayMetadata -is [System.Collections.IDictionary]) {
-        $coverageStatus = $HolidayMetadata['coverageStatus']
-        $holidaySourceId = $HolidayMetadata['sourceId']
+    if ($CalendarMetadata -is [System.Collections.IDictionary]) {
+        $coverageStatus = $CalendarMetadata['coverageStatus']
     }
-    elseif ($null -ne $HolidayMetadata) {
-        $coverageStatus = $HolidayMetadata.coverageStatus
-        $holidaySourceId = $HolidayMetadata.sourceId
+    elseif ($null -ne $CalendarMetadata) {
+        $coverageStatus = $CalendarMetadata.coverageStatus
     }
-    if ($coverageStatus -ne 'verified' -or [string]::IsNullOrWhiteSpace([string]$holidaySourceId)) {
-        return 'unverified'
-    }
-
-    $displayDecision = Get-SourcePolicyDecision -Sources $Sources -SourceId ([string]$holidaySourceId) -Use display
-    $redistributionDecision = Get-SourcePolicyDecision -Sources $Sources `
-        -SourceId ([string]$holidaySourceId) -Use redistribution
-    if ($displayDecision.allowed -and $redistributionDecision.allowed) { 'verified' } else { 'unverified' }
+    if ($coverageStatus -eq 'verified') { 'verified' } else { 'unverified' }
 }
 
 function Get-MarketOverviewScheduleSnapshot {
@@ -61,12 +48,16 @@ function Get-MarketOverviewScheduleSnapshot {
 
     $holidayCatalog = Get-Content -LiteralPath $HolidayDataPath -Raw -ErrorAction Stop |
         ConvertFrom-Json -AsHashtable -ErrorAction Stop
-    $holidayCoverageStatus = Get-HolidayCoverageStatus -HolidayMetadata $holidayCatalog['_metadata'] `
-        -Sources $register.sources
+    $holidayCoverageStatus = Get-CalendarCoverageStatus -CalendarMetadata $holidayCatalog['_metadata']
+    $earlyCloseDataPath = Join-Path (Split-Path $HolidayDataPath -Parent) 'early-closes.json'
+    $earlyCloseCatalog = Get-Content -LiteralPath $earlyCloseDataPath -Raw -ErrorAction Stop |
+        ConvertFrom-Json -AsHashtable -ErrorAction Stop
+    $earlyCloseCoverageStatus = Get-CalendarCoverageStatus -CalendarMetadata $earlyCloseCatalog['_metadata']
 
     $sessions = @(Get-ExchangeSessionCatalog -ExchangeDataPath $ExchangeDataPath `
             -HolidayDataPath $HolidayDataPath -AtUtc $AtUtc `
-            -HolidayCoverageStatus $holidayCoverageStatus)
+            -HolidayCoverageStatus $holidayCoverageStatus `
+            -EarlyCloseCoverageStatus $earlyCloseCoverageStatus)
     foreach ($session in $sessions) {
         $session | Add-Member -NotePropertyName sourceAttribution -NotePropertyValue $decision.attribution
     }
@@ -75,7 +66,7 @@ function Get-MarketOverviewScheduleSnapshot {
         displayAllowed = $true
         sourceId = $sourceId
         attribution = $decision.attribution
-        statusMessage = "Exchange schedule loaded. Source: $($decision.attribution). Holiday coverage: $holidayCoverageStatus."
+        statusMessage = "Exchange schedule loaded. Source: $($decision.attribution). Holiday coverage: $holidayCoverageStatus. Early-close coverage: $earlyCloseCoverageStatus."
         sessions = @($sessions)
     }
 }

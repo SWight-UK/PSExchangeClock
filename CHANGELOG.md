@@ -5,6 +5,30 @@ All notable changes to PSExchangeClock will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- Provisional Christmas/New Year 2026/27 full-day holiday dates for all 20 supported exchanges, including the supplied additional December 28 and 30 closures.
+- Date-specific early-close overrides in `Data/early-closes.json`, stored in exchange-local time:
+  - XNYS, XNAS and XTSE: 13:00 on December 24.
+  - XLON: 12:30 on December 24 and 31.
+  - XPAR: 14:05 on December 24 and 31.
+- Countdown and Market Overview early-close labels, shortened close boundaries, and focused calendar regression tests.
+
+### Changed
+
+- Listed holiday and early-close exceptions apply without a source-rights approval gate. Unverified calendar coverage remains visibly qualified; other source-rights checks are unchanged.
+- Full-day holidays take precedence over early-close overrides. Unconfigured dates retain regular hours.
+- Release documentation and help describe calendar coverage and local-time configuration.
+- CI uses Pester 5.7.1 consistently with the repository's Pester 5 runner.
+- Removed the obsolete .NET Framework CLR manifest constraint; the module requires PowerShell 7+ on Windows with WPF.
+
+### Limitations
+
+- These user-supplied dates are provisional, not a complete annual calendar. Confirm schedules with the exchange before relying on them.
+- XHKG, XASX and XSES have no early-close override because exact times were not supplied. Auctions, derivatives and extended-hours sessions are not modeled.
+
 ## [1.2.0] - 2026-11-22
 
 ### Added

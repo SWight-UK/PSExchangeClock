@@ -20,6 +20,15 @@ Start-PSExchangeClock
 
 Requires PowerShell 7 on Windows. No API key is needed to get started.
 
+Maintained by [SWight-UK](https://github.com/SWight-UK/PSExchangeClock); the Gallery package name is **PSExchangeClock**.
+
+## What's new in 1.3.0
+
+- Provisional Christmas/New Year 2026/27 full-day holiday dates for 20 exchanges.
+- Date-specific early closes for XNYS, XNAS, XLON, XPAR and XTSE, applied to countdowns and Market Overview with explicit estimate labels.
+- Full-day holidays take precedence; calendar exceptions apply without a source-rights gate.
+- These are not complete annual calendars. Confirm schedules with the exchange. XHKG, XASX and XSES retain regular-hour estimates because exact early-close times were not supplied.
+
 ## What's new in 1.2.0
 
 - **An infrastructure map.**

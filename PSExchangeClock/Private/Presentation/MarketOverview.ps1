@@ -115,11 +115,16 @@ function Set-MarketOverviewData {
         if ($null -ne $session.PSObject.Properties['nextBoundaryAtUtc'] -and
             $null -ne $session.nextBoundaryAtUtc -and
             $null -ne $session.PSObject.Properties['timeZoneId']) {
-            $boundaryLabel = switch ([string]$session.nextBoundaryType) {
-                'open' { 'Next open' }
-                'close' { 'Next close' }
-                'reopen' { 'Reopens' }
-                default { 'Next boundary' }
+            $boundaryLabel = if ($session.isEarlyClose -and $session.nextBoundaryType -eq 'close') {
+                'Early close'
+            }
+            else {
+                switch ([string]$session.nextBoundaryType) {
+                    'open' { 'Next open' }
+                    'close' { 'Next close' }
+                    'reopen' { 'Reopens' }
+                    default { 'Next boundary' }
+                }
             }
             $boundaryTimeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById([string]$session.timeZoneId)
             $boundaryLocalTime = [System.TimeZoneInfo]::ConvertTime(
@@ -128,6 +133,19 @@ function Set-MarketOverviewData {
             )
             $nextBoundaryDisplay = '{0}: {1} local' -f `
                 $boundaryLabel, $boundaryLocalTime.ToString('yyyy-MM-dd HH:mm')
+            if ($session.isEarlyClose -and $session.nextBoundaryType -ne 'close' -and
+                $null -ne $session.PSObject.Properties['closeAtUtc'] -and $null -ne $session.closeAtUtc) {
+                $earlyCloseLocalTime = [System.TimeZoneInfo]::ConvertTime(
+                    [DateTimeOffset]$session.closeAtUtc,
+                    $boundaryTimeZone
+                )
+                $nextBoundaryDisplay += (' - Early close at {0} local' -f $earlyCloseLocalTime.ToString('yyyy-MM-dd HH:mm'))
+            }
+            if ($session.isEarlyClose -and
+                $null -ne $session.PSObject.Properties['earlyCloseCoverageStatus'] -and
+                $session.earlyCloseCoverageStatus -eq 'unverified') {
+                $nextBoundaryDisplay += ' (early-close time estimated)'
+            }
             if ($session.state -eq 'unknown' -or
                 ($null -ne $session.PSObject.Properties['holidayCoverageStatus'] -and
                     $session.holidayCoverageStatus -eq 'unverified')) {

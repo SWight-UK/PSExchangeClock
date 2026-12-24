@@ -43,7 +43,7 @@ jobs:
               run: |
                   Set-PSRepository PSGallery -InstallationPolicy Trusted
                   Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
-                  Install-Module Pester -RequiredVersion 6.2.0 -Force -Scope CurrentUser -SkipPublisherCheck
+                  Install-Module Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser -SkipPublisherCheck
                   Install-Module Microsoft.PowerShell.SecretManagement -RequiredVersion 1.1.2 -Force -Scope CurrentUser
 
             - name: Run PSScriptAnalyzer (gate)
@@ -60,7 +60,7 @@ jobs:
             - name: Run Pester tests (gate)
               working-directory: ./PSExchangeClock
               run: |
-                  Import-Module Pester -RequiredVersion 6.2.0
+                  Import-Module Pester -RequiredVersion 5.7.1
                   $result = Invoke-Pester -Path Tests/Unit, Tests/Integration, Tests/UI -PassThru -Output Normal
                   if ($result.FailedCount -gt 0 -or $result.Result -ne 'Passed') {
                       throw "Pester: $($result.FailedCount) failed, $($result.PassedCount) passed. Fix before publishing."
